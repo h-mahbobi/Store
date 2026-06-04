@@ -1,0 +1,7 @@
+﻿@font-face {
+    font-family: 'glyphicon';
+    src: url('../fonts/glyphicons-halflings-regular.eot') format('eot'),
+        url('../fonts/glyphicons-halflings-regular.woff') format('woff'),
+        url('../fonts/glyphicons-halflings-regular.ttf') format('truetype'), 
+        url('../fonts/glyphicons-halflings-regular.svg') format('svg');
+}

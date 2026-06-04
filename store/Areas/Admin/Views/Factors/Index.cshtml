@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Factor>
+
+@{
+    ViewBag.Title = "فاکتورها";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br />
+<br /><br />
+<h3>فاکتورها</h3>
+<hr class="style-two" />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>نام</th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsertDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PaymentDate)
+            </th>
+             <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tbody>
+            <tr>
+                <td>
+                    @item.Users.UserProfile.FirstOrDefault().Fname  @item.Users.UserProfile.FirstOrDefault().Lname
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Users.Email)
+                </td>
+                <td>
+                    @item.InsertDate.ToString("yyyy/MM/dd")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PaymentDate)
+                </td>
+                <td>
+                    @if (item.Status == "در حال بررسی")
+                    {
+                        <span style="color:orangered">@item.Status</span>
+                    }
+                    else
+                    {
+                        <span style="color:green">@item.Status</span>
+                    }
+                </td>
+                <td style="">
+                    @*<a class="btn btn-sm btn-warning" href="~/Admin/Factors/Edit/@item.FactorId">
+                <i class="glyphicon glyphicon-edit"></i>
+            </a>*@
+                    <a class="btn btn-sm btn-danger" href="~/Admin/Factors/Delete/@item.FactorId">
+                        <i class="glyphicon glyphicon-trash"></i>
+                    </a>
+                    <a class="btn btn-sm btn-primary" href="~/Admin/Factors/FactorDetail/@item.FactorId">
+                        <i class="glyphicon glyphicon-print"></i>
+                    </a>
+
+                    <a class="btn btn-sm btn-info" href="~/Admin/Factors/Edit/@item.FactorId">
+                        وضعیت
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    }
+
+</table>
+
+
+@using (Html.BeginForm())
+{
+    <ul class="pagination">
+        @for (int i = 1; i <= ViewBag.pageCount; i++)
+        {
+            <li>
+                <button type="submit" name="pageid" class="@(i == ViewBag.pageid ? "btn btn-info" : "btn")" value="@i">@i</button>
+            </li>
+        }
+    </ul>
+}

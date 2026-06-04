@@ -1,0 +1,11 @@
+﻿@model IEnumerable<GroupProduct>
+
+<ul>
+    @foreach (var item in Model)
+    {
+        <li>
+            <a href="~/Catalog/Products/@item.GroupProductId">@item.Title</a>
+        </li>
+
+    }
+</ul>

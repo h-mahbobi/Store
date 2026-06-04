@@ -1,0 +1,59 @@
+﻿@model store.ViewModels.VmBasket
+@{
+                /**/
+
+                ViewBag.Title = "سبد خرید";
+                Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<br />
+<br />
+<br />
+<div id="_baskets">
+    @Html.Partial("BasketList")
+</div>
+@section script
+{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script>
+        function basketCounter() {
+            var x = "";
+            $.get("/Basket/GetBasketCount", function (data) {
+
+                if (data == "0") {
+                    $("#basketq").html("سبد خرید " + "<span class=\"glyphicon glyphicon-shopping-cart\" aria-hidden=\"true\"></span>");
+                    $("#basketq").css("color", "darkgray");
+                }
+                else {
+                    $("#basketq").html("سبد خرید (" + data + ")");
+                    $("#basketq").css("color", "orangered");
+                }
+
+            });
+
+        }
+
+                $(document).ajaxComplete(function () {
+            $("#law").change(function () {
+                if (this.checked) {
+                    $("#GoTobank").removeAttr('disabled', 'false');
+                }
+                else {
+                    $("#GoTobank").attr('disabled', 'true');
+                }
+            });
+        });
+        $(document).ready(function () {
+            $("#law").change(function () {
+                if (this.checked) {
+                    $("#GoTobank").removeAttr('disabled', 'false');
+                }
+                else {
+                    $("#GoTobank").attr('disabled', 'true');
+                }
+            });
+        });
+    </script>
+
+}

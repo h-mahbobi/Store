@@ -1,0 +1,27 @@
+﻿@font-face {
+    font-family: 'num';
+    src: url('../fonts/yekannumbers.eot') format('eot'),
+        url('../fonts/yekannumbers.ttf') format('truetype'),
+        url('../fonts/yekannumbers.woff') format('woffs');
+}
+
+@font-face {
+    font-family: 'glyphicon';
+    src: url('../fonts/glyphicons-halflings-regular.eot') format('eot'), url('../fonts/glyphicons-halflings-regular.ttf') format('truetype'), url('../fonts/glyphicons-halflings-regular.woff') format('woffs');
+}
+@font-face {
+    font-family: 'fontawesome';
+    src: url('../fonts/fontawesome-webfont.eot') format('eot'), url('../fonts/fontawesome-webfont.ttf') format('truetype'), url('../fonts/fontawesome-webfont.woff') format('woffs');
+}
+@font-face {
+    font-family: 'yekanweb';
+    src: url('../fonts/yekannumbers.eot') format('eot');
+    src:url("../fonts/yekanweb.eot");
+    src: url("../fonts/yekanweb.eot?#iefix") format("embedded-opentype"),
+        url("../fonts/yekanweb.woff") format("woff"),
+        url("../fonts/yekanweb.ttf") format("truetype"),
+        url("../fonts/yekanweb.svg#web_Yekan") format("svg");
+    font-style: normal;
+    font-weight: normal;
+    text-rendering: optimizeLegibility;
+}

@@ -1,0 +1,59 @@
+﻿@model ProductRequest
+
+@{
+    ViewBag.Title = "Delete";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<br />
+<br />
+<br />
+<br />
+<div class="row">
+    <div class="col-md-6"><p style="font-size:28px;font-weight:bold">Title</p></div>
+    <div class="col-md-6 text-left">
+       
+    </div>
+</div>
+<hr />
+
+<h3 style="text-align:right;direction:rtl">رکورد انتخاب شده حذف شود ؟</h3>
+
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Product.Title)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Product.Title)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Users.Email)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Users.Email)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RequestDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RequestDate)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+    <div class="form-actions no-color">
+        <input type="submit" value="حذف" class="btn btn-danger" style="width:85px" />
+        <a href="../index" class="btn btn-warning" style="width:85px">بازگشت </a>
+    </div>
+    }
+

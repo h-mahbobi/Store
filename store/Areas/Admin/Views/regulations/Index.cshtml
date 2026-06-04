@@ -1,0 +1,42 @@
+﻿@model IEnumerable<store.Models.regulation>
+
+@{
+    ViewBag.Title = "مدیریت قوانین و مقررات";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br />
+<br />
+<br />
+<h3>مدیریت قوانین و مقررات </h3>
+<hr class="style-two" />
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td class="text-left">
+
+
+                <a class="btn btn-sm btn-warning" href="~/Admin/regulations/Edit/@item.regulationId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                @*<a class="btn btn-sm btn-danger" href="~/Admin/regulations/Delete/@item.regulationId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>*@
+            </td>
+        </tr>
+    }
+
+</table>

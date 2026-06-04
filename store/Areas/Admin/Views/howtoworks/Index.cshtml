@@ -1,0 +1,42 @@
+﻿@model IEnumerable<store.Models.howtowork>
+
+@{
+    ViewBag.Title = "پک سان چگونه کار می کند ";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<br />
+<br />
+<br />
+<h3>پک سان چگونه کار می کند </h3>
+<hr class="style-two" />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td class="text-left">
+
+
+                <a class="btn btn-sm btn-warning" href="~/Admin/howtoworks/Edit/@item.howtoworkId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                @*<a class="btn btn-sm btn-danger" href="~/Admin/howtoworks/Delete/@item.whotoworkId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>*@
+            </td>
+        </tr>
+    }
+
+</table>

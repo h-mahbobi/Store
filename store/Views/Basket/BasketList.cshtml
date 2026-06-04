@@ -1,0 +1,147 @@
+﻿
+@model store.ViewModels.VmBasket
+
+@{
+    store.Ctx db = new Ctx();
+}
+
+@if (ViewBag.empty == null)
+{
+    <div class="container">
+
+
+        <div class="row">
+            <div class="col-md-7">
+                @foreach (var item in Model.BasketItems)
+                {
+                    var product = db.Products.Find(item.ProductId);
+                    <div class="row well">
+
+                        <div class="col-md-3">
+                            <img src="~/Image/product/@product.Image" width="200px" class="img-thumbnail" />
+                            <br />
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row">
+                                <div class="col-md-7">
+                                    @using (Ajax.BeginForm("BasketList", "Basket", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "_baskets", InsertionMode = InsertionMode.Replace, OnSuccess = "basketCounter" }))
+                                    {
+                                        <h3>
+                                            <button type="submit" name="addValue" value="remove" style="background-color:transparent;border:0 solid black;">
+                                                <span class="glyphicon glyphicon-remove" style="cursor:pointer;color:red;">
+                                                </span>
+                                            </button>
+                                            @product.Title
+
+                                        </h3>
+
+                                        <br />
+                                        <h4 style="margin-right:10px;">
+
+                                            <input type="hidden" name="Id" value="@item.ProductId" style="" />
+                                            <input type="hidden" name="currentValue" value="@item.Cnt" />
+
+                                            <button type="submit" style="border-radius:5px;padding:3px 7px!important" class="btn btn-sm btn-success2" name="addValue" value="min"><span class="glyphicon glyphicon-minus" style="margin:0px!important"></span></button><span class="text-info" style="margin:5px;font-size:16px;font-weight:bold;">@item.Cnt</span><button type="submit" class="btn btn-sm btn-success2" style="border-radius:5px;padding:3px 7px!important" name="AddValue" value="plus"><span class="glyphicon glyphicon-plus" style="margin:0px!important"></span></button>
+
+                                        </h4>
+                                    }
+                                </div>
+                                <div class="col-md-5">
+                                    <h4>
+                                        قیمت واحد : @item.Price.ToString("N0") تومان
+                                    </h4>
+                                    @if (@item.PriceAfterDiscount != @item.Price)
+                                    {<h4>
+                                            قیمت با تخفیف : @item.PriceAfterDiscount.ToString("N0") تومان
+                                        </h4>
+                                    }
+                                    @if (@item.PriceAfterDiscount != @item.PriceAfterTax)
+                                    {<h4>
+                                            مبلغ با مالیات :  @item.PriceAfterTax.ToString("N0") تومان
+                                        </h4>}
+
+                                    <h4 style="color:black !important;font-weight:600;font-size:16px;border-top:1px solid black">
+
+                                        قیمت کل :
+                                        @{
+                                            Int64 p = item.PriceAfterTax * item.Cnt;
+                                        }
+                                        @p.ToString("N0")
+                                        تومان
+
+                                    </h4>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        @{
+                            try
+                            {
+                                if (ViewBag.calcresult != null)
+                                {
+                                    string calcresult = ViewBag.calcresult;
+
+                                    if (calcresult.Split(',')[1] == "1" && calcresult.Split(',')[0] == item.ProductId.ToString())
+                                    {
+                                    <div style="color:maroon">
+                                        <h4> ثبت سفارش بیشتر از موجودی کنونی کالا امکان پذیر نمی باشد .</h4>
+                                    </div>
+                                        }
+                                    }
+                                }
+                                catch { }
+                            }
+                    </div>
+                }
+            </div>
+            <div class="col-md-5">
+                @using (Html.BeginForm("BasketList", "Basket"))
+                {
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            نوع پرداخت
+                        </div>
+                        <div class="panel-body" style="direction:ltr!important;text-align:right">
+
+                            <h3>
+                                مبلغ قابل پرداخت :
+                                @Model.FactorPriceAfterDiscountAndTax.ToString("N0") تومان
+                            </h3>
+                            <br />
+                            پرداخت اینترنتی   <input type="radio" name="paymentType" value="پرداخت اینترنتی" checked="checked"  disabled />
+                            <br />
+                            پرداخت در محل   <input type="radio" name="paymentType" checked="checked" value="پرداخت در محل" />
+                        </div>
+
+                        <div class="panel-footer">
+                            <p style="margin:5px 5px 19px 10px;">
+
+                              
+                                    <input id="law" style="margin-left:6px;" type="checkbox" name="paymentType" value="1" />  <a href="~/Cms/Law" style="color:orangered">قوانین و مقررات سایت </a>را  قبول دارم
+                             
+                            </p>
+                            <button type="submit" id="GoTobank" disabled name="GoTobank" class="btn btn-success2" style="width:100%;">تایید نهایی و پرداخت</button>
+                        </div>
+                    </div>
+
+
+
+                }
+            </div>
+        </div>
+    </div>
+
+}
+
+else
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12" style="height:300px;text-align:center">
+                <h3 style="color:#ff6e03;margin-top:100px;">سبد خالی می باشد</h3>
+            </div>
+        </div>
+    </div>
+}
+

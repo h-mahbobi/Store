@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Factor>
+
+@{
+    ViewBag.Title = "لیست فاکتورها";
+    Layout = "~/Areas/User/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br />
+<br /><br />
+<br />
+<h3>لیست فاکتورها</h3>
+<hr class="style-two"/>
+
+<table class="table table-striped">
+    <thead>
+        <tr style="background-color:#9fd6ee">
+            <th>نام</th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsertDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PaymentDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tbody>
+            <tr>
+                <td>
+                    @item.Users.UserProfile.FirstOrDefault().Fname  @item.Users.UserProfile.FirstOrDefault().Lname
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Users.Email)
+                </td>
+                <td>
+                    @item.InsertDate.ToString("yyyy/MM/dd")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PaymentDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Status)
+                </td>
+                <td style="">
+
+                    <a class="btn btn-sm btn-primary" href="~/user/default/Factor/@item.FactorId">
+                        <i class="glyphicon glyphicon-print"></i>
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    }
+
+</table>

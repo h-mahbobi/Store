@@ -1,0 +1,66 @@
+﻿@model IEnumerable<Comment>
+
+@{
+    ViewBag.Title = "نظرات";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br /><br />
+<br />
+<h3>نظرات</h3>
+
+<hr class="style-two" />
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                عنوان محصول
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Rank)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Verify)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Users.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Rank)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Verify)
+            </td>
+            <td class="text-left">
+
+
+                <a class="btn btn-sm btn-warning" href="~/Admin/Comments/Edit/@item.CommentId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                <a class="btn btn-sm btn-danger" href="~/Admin/Comments/Delete/@item.CommentId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>

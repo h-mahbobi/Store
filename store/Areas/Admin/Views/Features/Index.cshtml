@@ -1,0 +1,104 @@
+﻿@model IEnumerable<Feature>
+
+@{
+    ViewBag.Title = "ویژگی محصول";
+    Layout = "~/Areas/admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br /><br />
+<br />
+<h3>ویژگی محصول</h3>
+
+<hr class="style-two" />
+<p>
+    <a class="btn btn-success btn-sm" href="~/Admin/Features/Create/@ViewBag.id">ایجاد ویژگی</a>
+    <a href="~/Admin/Products/Index/@ViewBag.groupid" class="btn btn-warning">بازگشت به لیست</a>
+
+
+</p>
+
+@if (Request.QueryString["Create"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ثبت با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["Edit"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ویرایش با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["delete"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ویرایش با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["error"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در ارسال اطلاعات");
+        </script>
+    }
+
+}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Product.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Desc)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Desc)
+            </td>
+            <td class="text-left">
+
+
+                <a class="btn btn-sm btn-warning" href="~/Admin/Features/Edit/@item.FeatureId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                <a class="btn btn-sm btn-danger" href="~/Admin/Features/Delete/@item.FeatureId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>

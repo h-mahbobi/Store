@@ -1,0 +1,30 @@
+﻿@model Users
+@{
+    ViewBag.Title = "ثبت نام";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@{ 
+    Ctx db = new Ctx();
+  var  fname = db.UserProfiles.Where(a => a.UserId == Model.UserId).Select(b => b.Fname).SingleOrDefault();
+    var lname = db.UserProfiles.Where(a => a.UserId == Model.UserId).Select(b => b.Lname).SingleOrDefault();
+}
+
+<div class="container" style="height:400px;margin-top:200px !important;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-success" style="direction:rtl !important;text-align:center">
+
+                <h3>@fname @lname عزیز، با تشکر از ثبت نام شما در سامانه </h3>
+                <hr class="style-two"/>
+                <h4>ثبت نام شما با موفقیت انجام شد ، جهت ورود ، 
+                    <a href="~/login">اینجا </a>
+                کلیک نمایید .</h4>
+               @* <p>ایمیلی حاوی لینک فعال سازی به ایمیل "@Model.Email" ارسال شد. لطفا لینک مورد نظر را کلیک نمایید</p>*@
+
+
+            </div>
+        </div>
+    </div>
+</div><!-- /container -->

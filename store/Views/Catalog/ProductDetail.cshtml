@@ -1,0 +1,563 @@
+﻿@model Product
+@{
+    ViewBag.Title = Model.Title;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+}
+
+@if (Request.QueryString["Create"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ثبت با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["Edit"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("این محصول را قبلا ثبت کرده اید");
+        </script>
+    }
+
+}
+else if (Request.QueryString["error"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در ارسال اطلاعات");
+        </script>
+    }
+
+}
+
+
+@if (Request.QueryString["CreateComment"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("نظر شما با موفقیت ثبت شد،بعد از تایید مدیر سایت، نظر شما نشان داده خواهد شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["errorComment"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("متن نظر و امتیاز  خالی می باشد");
+        </script>
+    }
+
+}
+
+else if (Request.QueryString["errorsign"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("امضای صفحه معتبر نمی باشد");
+        </script>
+    }
+
+}
+
+<link href="~/css/custom.css" rel="stylesheet" />
+
+<script src="~/js/jssor.slider-28.0.0.min.js"></script>
+
+<script type="text/javascript">
+    window.jssor_1_slider_init = function () {
+
+        var jssor_1_SlideshowTransitions = [
+            { $Duration: 800, x: 0.3, $During: { $Left: [0.3, 0.7] }, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: -0.3, $SlideOut: true, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: -0.3, $During: { $Left: [0.3, 0.7] }, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: 0.3, $SlideOut: true, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: 0.3, $During: { $Top: [0.3, 0.7] }, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: -0.3, $SlideOut: true, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: -0.3, $During: { $Top: [0.3, 0.7] }, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: 0.3, $SlideOut: true, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: 0.3, $Cols: 2, $During: { $Left: [0.3, 0.7] }, $ChessMode: { $Column: 3 }, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: 0.3, $Cols: 2, $SlideOut: true, $ChessMode: { $Column: 3 }, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: 0.3, $Rows: 2, $During: { $Top: [0.3, 0.7] }, $ChessMode: { $Row: 12 }, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: 0.3, $Rows: 2, $SlideOut: true, $ChessMode: { $Row: 12 }, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: 0.3, $Cols: 2, $During: { $Top: [0.3, 0.7] }, $ChessMode: { $Column: 12 }, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, y: -0.3, $Cols: 2, $SlideOut: true, $ChessMode: { $Column: 12 }, $Easing: { $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: 0.3, $Rows: 2, $During: { $Left: [0.3, 0.7] }, $ChessMode: { $Row: 3 }, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: -0.3, $Rows: 2, $SlideOut: true, $ChessMode: { $Row: 3 }, $Easing: { $Left: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: 0.3, y: 0.3, $Cols: 2, $Rows: 2, $During: { $Left: [0.3, 0.7], $Top: [0.3, 0.7] }, $ChessMode: { $Column: 3, $Row: 12 }, $Easing: { $Left: $Jease$.$InCubic, $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, x: 0.3, y: 0.3, $Cols: 2, $Rows: 2, $During: { $Left: [0.3, 0.7], $Top: [0.3, 0.7] }, $SlideOut: true, $ChessMode: { $Column: 3, $Row: 12 }, $Easing: { $Left: $Jease$.$InCubic, $Top: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, $Delay: 20, $Clip: 3, $Assembly: 260, $Easing: { $Clip: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, $Delay: 20, $Clip: 3, $SlideOut: true, $Assembly: 260, $Easing: { $Clip: $Jease$.$OutCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, $Delay: 20, $Clip: 12, $Assembly: 260, $Easing: { $Clip: $Jease$.$InCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 },
+            { $Duration: 800, $Delay: 20, $Clip: 12, $SlideOut: true, $Assembly: 260, $Easing: { $Clip: $Jease$.$OutCubic, $Opacity: $Jease$.$Linear }, $Opacity: 2 }
+        ];
+
+        var jssor_1_options = {
+            $AutoPlay: 1,
+            $SlideshowOptions: {
+                $Class: $JssorSlideshowRunner$,
+                $Transitions: jssor_1_SlideshowTransitions,
+                $TransitionsOrder: 1
+            },
+            $ArrowNavigatorOptions: {
+                $Class: $JssorArrowNavigator$
+            },
+            $ThumbnailNavigatorOptions: {
+                $Class: $JssorThumbnailNavigator$,
+                $SpacingX: 5,
+                $SpacingY: 5
+            }
+        };
+
+        var jssor_1_slider = new $JssorSlider$("jssor_1", jssor_1_options);
+
+        /*#region responsive code begin*/
+
+        var MAX_WIDTH = 980;
+
+        function ScaleSlider() {
+            var containerElement = jssor_1_slider.$Elmt.parentNode;
+            var containerWidth = containerElement.clientWidth;
+
+            if (containerWidth) {
+
+                var expectedWidth = Math.min(MAX_WIDTH || containerWidth, containerWidth);
+
+                jssor_1_slider.$ScaleWidth(expectedWidth);
+            }
+            else {
+                window.setTimeout(ScaleSlider, 30);
+            }
+        }
+
+        ScaleSlider();
+
+        $Jssor$.$AddEvent(window, "load", ScaleSlider);
+        $Jssor$.$AddEvent(window, "resize", ScaleSlider);
+        $Jssor$.$AddEvent(window, "orientationchange", ScaleSlider);
+        /*#endregion responsive code end*/
+    };
+</script>
+
+
+<div class="single">
+    <div class="container">
+        <div class="row" style="margin-top:10px !important">
+            <div class="col-md-12 text-right" style="margin:0px !important">
+                @{
+                    Ctx db3 = new Ctx();
+                    <a style="color:orangered" href="~/"><b>خانه</b></a>
+                    <b>/</b>
+                    foreach (var item in ViewBag.mylist)
+                    {
+                        int groupid = Convert.ToInt32(item);
+                        var title = db3.GroupProducts.Where(a => a.GroupProductId == groupid).Select(b => b.Title).SingleOrDefault();
+                        var gid = db3.GroupProducts.Where(a => a.GroupProductId == groupid).Select(b => b.GroupProductId).SingleOrDefault();
+                        <a style="color:orangered" href="~/Catalog/Products/@gid"><b>@title</b></a>
+                        <b>/</b>
+                    }
+                    <a style="color:orangered" href="~/Catalog/Products/@Model.GroupProductId"><b>@Model.Title</b></a>
+                }
+
+            </div>
+        </div>
+        <div class="single-info">
+
+            <div class="col-md-8" style="">
+                <div id="jssor_1" style="position:relative;margin:0 auto;top:0px;left:15px;width:980px;height:580px;overflow:hidden;visibility:hidden;">
+                    <!-- Loading Screen -->
+                    <div data-u="loading" class="jssorl-009-spin" style="position:absolute;top:0px;left:0px;width:100%;height:100%;text-align:center;background-color:rgba(0,0,0,0.7);">
+                        <img style="margin-top:-19px;position:relative;top:50%;width:38px;height:38px;" src="~/images/shopping-transparent-animated-gif.gif" />
+                    </div>
+                    <div data-u="slides" style="cursor:default;position:relative;top:0px;left:0px;width:980px;height:480px;overflow:hidden;">
+                        @if (Model.files.Any())
+                        {
+                            foreach (var item in Model.files)
+                            {
+                                <div>
+                                    <img data-u="image" src="~/Image/Files/@item.Image" />
+                                    <img data-u="thumb" src="~/Image/Files/Thumb/@item.Image" />
+                                </div>
+                            }
+
+                        }
+
+                        else
+
+                        {
+                            <div>
+                                <img data-u="image" src="~/Image/product/@Model.Image" />
+                                <img data-u="thumb" src="~/Image/product/@Model.Image" />
+                            </div>
+                        }
+                    </div>
+
+                    <a data-scale="0" href="https://www.jssor.com" style="display:none;position:absolute;">web animation</a>
+                    <!-- Thumbnail Navigator -->
+                    <div data-u="thumbnavigator" class="jssort101" style="position:absolute;left:0px;bottom:0px;width:980px;height:100px;" data-autocenter="1" data-scale-bottom="0.75">
+                        <div data-u="slides">
+                            <div data-u="prototype" class="p" style="width:90px;height:90px;border-radius:45px;">
+                                <div data-u="thumbnailtemplate" class="t"></div>
+                                <svg viewbox="0 0 16000 16000" class="cv">
+                                    <circle class="a" cx="8000" cy="8000" r="3238.1"></circle>
+                                    <line class="a" x1="6190.5" y1="8000" x2="9809.5" y2="8000"></line>
+                                    <line class="a" x1="8000" y1="9809.5" x2="8000" y2="6190.5"></line>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Arrow Navigator -->
+                    <div data-u="arrowleft" class="jssora106" style="width:55px;height:55px;top:262px;left:30px;" data-scale="0.75">
+                        <svg viewbox="0 0 16000 16000" style="position:absolute;top:0;left:0;width:100%;height:100%;">
+                            <circle class="c" cx="8000" cy="8000" r="6260.9"></circle>
+                            <polyline class="a" points="7930.4,5495.7 5426.1,8000 7930.4,10504.3 "></polyline>
+                            <line class="a" x1="10573.9" y1="8000" x2="5426.1" y2="8000"></line>
+                        </svg>
+                    </div>
+                    <div data-u="arrowright" class="jssora106" style="width:55px;height:55px;top:262px;right:15px;" data-scale="0.75">
+                        <svg viewbox="0 0 16000 16000" style="position:absolute;top:0;left:0;width:100%;height:100%;">
+                            <circle class="c" cx="8000" cy="8000" r="6260.9"></circle>
+                            <polyline class="a" points="8069.6,5495.7 10573.9,8000 8069.6,10504.3 "></polyline>
+                            <line class="a" x1="5426.1" y1="8000" x2="10573.9" y2="8000"></line>
+                        </svg>
+                    </div>
+                </div>
+                <script type="text/javascript">
+                    jssor_1_slider_init();
+                </script>
+
+
+            </div>
+            <div class="col-md-4 single-top-right simpleCart_shelfItem wow fadeInLeft animated" data-wow-delay=".5s">
+                <h6 class="item_price">@Model.Title</h6>
+                <br />
+
+                @if (Model.Discount != "0")
+                {
+                    <h6 style="color:gray;font-weight:lighter;font-size:18px;">قیمت : <strike>  @Model.Price </strike></h6>
+                    <br />
+                    <h6 style="color:gray;font-weight:lighter;font-size:18px;">قیمت با تخفیف @Model.PriceAfterDiscount </h6>
+                    <br />
+                }
+                else
+                {
+                    <h6 style="font-size:18px;color:gray;">قیمت : @Model.Price</h6>
+
+                    <br />
+                }
+
+                <h4>موجودی : @Model.Amount</h4>
+                <br />
+                @{
+                    store.Ctx db = new Ctx();
+                    var productRank = db.Comments.Where(a => a.ProductId == Model.ProductId);
+                    var RankCount = db.Comments.Where(a => a.ProductId == Model.ProductId).Count();
+                    int sum = 0;
+                    foreach (var item in productRank)
+                    {
+                        sum = sum + item.Rank;
+
+                    }
+                    int average;
+                    if (RankCount != 0)
+                    {
+                        average = sum / RankCount;
+                    }
+                    else
+                    {
+                        average = 0;
+                    }
+                }
+
+                میانگین نظرات :
+                @for (int i = 0; i < average; i++)
+                {
+                    <span class="glyphicon glyphicon-star" style="color:#ff6e03;direction:ltr!important;"></span>
+                }
+                @for (int i = 0; i < 5 - average; i++)
+                {
+                    <span class="glyphicon glyphicon-star" style="color:lightgray;direction:ltr!important;"></span>
+
+                }
+
+
+
+
+
+                <div class="clearfix"> </div>
+
+                <br />
+                @if (Model.Amount > 0)
+                {
+                    <div class="btn_form">
+                        @using (Html.BeginForm())
+                        {
+
+                            @Html.HiddenFor(h => h.ProductId)
+                            <button style="width:100%;height:60px;padding:10px;font-family:yekanweb !important;" type="submit" class=" btn basket">
+                                <i style="margin-left:10px;" class="glyphicon glyphicon-shopping-cart"></i>افزودن به سبد خرید
+                            </button>
+                        }
+                    </div>
+                }
+                else
+                {
+                    //using (Ajax.BeginForm("ProductDetail", "Default", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "exist11", InsertionMode = InsertionMode.Replace, OnSuccess = "productRequest" }))
+                    //{
+
+                    @Html.HiddenFor(h => h.ProductId)
+                    <div class="btn_form">
+                        <button style="width:100%;height:60px;padding:10px;font-family:yekanweb !important;" class=" btn btn-warning" onclick="productRequest(@Model.ProductId)">
+                            <i style="margin-left:10px;" class="glyphicon glyphicon-repeat"></i>موجود شد اطلاع بده !
+                        </button>
+                    </div>
+                    <span id="msg">
+
+                    </span>
+                    // }
+                    <div class="btn_form">
+                        <br />
+                        <button style="width:100%;height:60px;padding:10px;font-family:yekanweb !important;" class=" btn basket" disabled>
+                            <i style="margin-left:10px;" class="glyphicon glyphicon-shopping-cart"></i>افزودن به سبد خرید
+                        </button>
+                    </div>
+                }
+
+                @{
+                    var soldcount = db.FactorDetails.Where(a => a.ProductId == Model.ProductId).Count();
+
+
+                    var fd = db.FactorDetails.Where(a => a.ProductId == Model.ProductId);
+                    int sumProductsold = 0;
+                    if (fd.Count() > 0)
+                    {
+                        sumProductsold = fd.Sum(b => b.Count);
+                    }
+                    soldcount = sumProductsold;
+                }
+                <br />
+                <div class="soldcount3"> تعداد فروخته شده :@soldcount</div>
+
+                <div class="row" style="margin-top:20px;">
+                    <div class="text-center col-lg-4 col-sm-4 col-xs-4">
+                        <img src="~/images/icon-4.svg" />
+                        <p style="text-align:center;">ضمانت سلامت و تطبیق کالا</p>
+                    </div>
+                    <div class="text-center col-lg-4 col-sm-4 col-xs-4">
+                        <img src="~/images/icon-1.svg" />
+                        <p style="text-align:center;">ضمانت مرغوبیت و قیمت مناسب</p>
+                    </div>
+                    <div class="text-center col-lg-4 col-sm-4 col-xs-4">
+                        <img src="~/images/pay.png" />
+                        <p style="text-align:center;">امکان پرداخت درمحل</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="clearfix"> </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-7">
+
+                <!--collapse-tabs-->
+                <div class="row">
+                    <div class="col-md-6">
+                        <a style="width:100%;color:black !important" href="~/Catalog/AddFavorite/@Model.ProductId" class="btn btn-success2">اضافه به علاقه مندیها</a>
+                    </div>
+
+                    <div class="col-md-6">
+                        <a style="width:100%;color:black !important" href="~/Catalog/Compare/@Model.ProductId" class="btn btn-success2">مقایسه</a>
+                    </div>
+                </div>
+                <div class="collpse tabs">
+                    <div class="panel-group collpse" id="accordion" role="tablist" aria-multiselectable="true">
+                        <div class="panel panel-primary wow fadeInUp animated" data-wow-delay=".5s">
+                            <div class="panel-heading" role="tab" id="headingOne">
+                                <h4 class="panel-title">
+                                    <a class="accordion-toggle" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        توضیحات
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+                                <div class="panel-body">
+                                    @if (Model.Desc != null)
+                                    { <p>@Model.Desc</p> }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-primary wow fadeInUp animated" data-wow-delay=".6s">
+                            <div class="panel-heading" role="tab" id="headingTwo">
+                                <h4 class="panel-title">
+                                    <a class="accordion-toggle" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        مشخصات
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                                <div class="panel-body">
+                                    <table class="table table-bordered table-hover table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:30%">عنوان</th>
+                                                <th>توضیحات</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.Features)
+                                            {
+                                                <tr>
+                                                    <td>@item.Title</td>
+                                                    <td>@item.Desc</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-primary wow fadeInUp animated" data-wow-delay=".7s">
+                            <div class="panel-heading" role="tab" id="headingThree">
+                                <h4 class="panel-title">
+                                    <a class="accordion-toggle" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+
+                                        نظرات کاربران
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                                <div class="panel-body">
+                                    @if (Model.Comments.Count == 0 || Model.Comments == null)
+                                    {
+                                        <h4> نظری ثبت نشده است</h4>
+                                    }
+                                    else
+                                    {
+                                        foreach (var item in Model.Comments.Where(a => a.Verify == true))
+                                        {
+                                            @item.Title
+                                            <h4 style="text-transform:none!important"> @item.Users.Email </h4>
+
+
+                                            for (int i = 0; i < item.Rank; i++)
+                                            {
+                                                <span class="glyphicon glyphicon-star" style="float:left;color:#ff6e03;direction:ltr!important;"></span>
+                                            }
+                                            for (int i = 0; i < 5 - item.Rank; i++)
+                                            {
+                                                <span class="glyphicon glyphicon-star" style="float:left;color:lightgray;direction:ltr!important;"></span>
+
+                                            }
+
+                                            <hr />
+
+
+
+                                        }
+
+                                    }
+
+                                    <br />
+                                    <hr />
+                                    <h3>ثبت نظر جدید</h3>
+                                    <br />
+                                    <br />
+                                    @{
+                                        var currentuser = Convert.ToInt32(Session["userid"]);
+                                        var commentRegisterd = db.Comments.Where(a => a.ProductId == Model.ProductId).Any(b => b.UserId == currentuser);
+
+                                    }
+
+                                    @if (Session["userid"] != null)
+                                    {
+                                        if (commentRegisterd)
+                                        {
+                                            <div class="alert alert-success" style="font-size:18px;">
+                                                نظر شما قبلا ثبت شده است
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            @Html.Action("comment", "Cms")
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-danger" style="font-size:18px;">
+                                            لطفا برای ثبت نظر   <a href="~/Login">وارد</a> شوید
+                                        </div>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <h3>
+                    <i style="font-size:15px;font-weight:lighter;color:#ff6e03" class="glyphicon glyphicon-th-list"></i>   شرایط استفاده
+                </h3>
+                <hr class="style-two" />
+                @Html.Action("Laws", "Cms")
+            </div>
+        </div>
+        <div class="related-products">
+            <div class="title-info wow fadeInUp animated" data-wow-delay=".5s">
+                <h3 class="title">محصولات مرتبط</h3>
+                <p>محصولات پیشنهادی و مرتبط با این محصول در زیر به نمایش گذاشته شده است</p>
+            </div>
+            @Html.Action("RelatedProduct", "Catalog")
+        </div>
+        <!--//related-products-->
+    </div>
+</div>
+
+
+
+
+@section script
+{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script>
+        function productRequest(id) {
+
+            var x = "";
+            $.get("/Catalog/ProductRequest/" + id, function (data) {
+
+                //if (data == "true") {
+                $("#msg").html(data);
+                //$("#msg").append(" <a href='/Login'>ورود</a>");
+
+            });
+
+        }
+    </script>
+}

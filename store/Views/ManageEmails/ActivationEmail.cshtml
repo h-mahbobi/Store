@@ -1,0 +1,9 @@
+﻿@model Users
+
+<div style="direction:rtl !important; padding:20px;">
+    <h2>@Model.Email عزیز</h2>
+    <p>با تشکر از ثبت نام شما در سایت ما، جهت فعالسازی اکانت خود لطفا روی لینک زیر کلیک نمایید</p>
+    <p>
+        <a href="@System.Configuration.ConfigurationManager.AppSettings["MyDomain"]/Account/ActiveUser/@Model.ActiveCode">لینک فعال سازی</a>
+    </p>
+</div>

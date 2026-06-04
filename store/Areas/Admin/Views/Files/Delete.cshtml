@@ -1,0 +1,37 @@
+﻿@model Files
+
+@{
+    ViewBag.Title = "حذف";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br />
+<br /><br />
+<h3>آیا از این حذف مطمئن هستید؟</h3>
+<br />
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Image)
+        </dt>
+
+        <dd>
+            <img src="~/Image/files/@Model.Image" class="thumbnail" style="max-width: 120px" />
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="حذف" class="btn btn-danger" />
+         
+                <a href="~/Admin/Files/Index/@Model.ProductId" class="btn btn-info">بازگشت به لیست</a>
+            
+        </div>
+    }
+</div>

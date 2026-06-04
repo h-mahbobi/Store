@@ -1,0 +1,96 @@
+﻿@model UserProfile
+
+@{
+    ViewBag.Title = "ایجاد پروفایل";
+    Layout = "~/Areas/user/Views/Shared/_Layout.cshtml";
+}
+
+@if (Request.QueryString["create"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ثبت با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["error"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در ارسال اطلاعات");
+        </script>
+    }
+
+}
+
+<br />
+<br />
+<br />
+<br />
+<h2>ایجاد پروفایل</h2>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Fname, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Fname, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Fname, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Lname, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Lname, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Lname, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Address, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="ایجاد" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+}
+
+
+@if (Request.QueryString["erroradd"] != null)
+{
+    @section alert
+    {
+ <div class="alert alert-danger" style="text-align:center;">
+       ابتدا پروفایل خود را تکمیل نمایید
+ </div>
+    }
+
+}

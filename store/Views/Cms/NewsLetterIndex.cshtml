@@ -1,0 +1,14 @@
+﻿@model store.Models.NewsLeter
+
+<h3>
+    <img src="~/images/icon-subscribe.svg" />
+</h3>
+<p>
+    برای با خبر شدن از جدیدترین و جذاب‌ترین پیشنهادهای پکسان ایمیل خود را وارد کنید
+</p>
+@using (Ajax.BeginForm("NewsLetterIndex", "Cms", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, LoadingElementId = "loading", OnSuccess = "setSuccess" }))
+{
+    @Html.AntiForgeryToken()
+    <input style="border-radius:10px;" name="Email" type="text" placeholder="ایمیل را وارد کنید" required="">
+    <input style="border-radius:10px;" type="submit" value="ارسال">
+}

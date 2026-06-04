@@ -1,0 +1,255 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewBag.Title = "محصولات";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<br />
+<br />
+<br />
+<h3> محصولات @ViewBag.grouptitle</h3>
+<hr class="style-two" />
+
+@if (Request.QueryString["Create"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ثبت با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["Edit"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ویرایش با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["error"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در ارسال اطلاعات");
+        </script>
+    }
+
+}
+else if (Request.QueryString["empty"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("تصویر محصول باید انتخاب شود");
+        </script>
+    }
+
+}
+
+else if (Request.QueryString["format"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در فرمت تصویر");
+        </script>
+    }
+
+}
+else if (Request.QueryString["delete"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("حذف با موفقیت انجام شد");
+        </script>
+    }
+
+}
+<div class="row">
+    <div class="col-lg-6">
+        <a class="btn btn-success btn-sm" href="~/Admin/Products/Create/@ViewBag.id">ثبت جدید</a>
+        <a class="btn btn-success btn-sm" href="~/Admin/GroupProducts/index/@ViewBag.PreId">گروه محصول</a>
+
+    </div>
+    <div class="col-lg-6" style="height:25px;font-weight:bold;text-align:right">
+        @*<div class="badge" style="width:200px;float:left;font-weight:bold;">*@
+        <h4>  @ViewBag.grouptitle</h4>
+        @*</div>*@
+    </div>
+</div>
+<br />
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GroupProduct.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+
+
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Discount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Incredible)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gold)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tax)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr id="tr_@item.ProductId">
+            <td>
+                @if (item.Image != null)
+                {
+                    <img src="/Image/Product/@item.Image" class="thumbnail" style="max-width: 120px" />
+                }
+                else
+                {
+                    <img src="/Images/noimage.png" class="thumbnail" style="max-width: 120px" />
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GroupProduct.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Discount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Amount)
+            </td>
+            <td>
+                @if (item.Incredible > 0)
+                {
+                    <p style="color:green">فروش ویژه</p>
+                }
+                else
+                {
+                    <p>-</p>
+                }
+            </td>
+            <td>
+                @if (item.Gold == true)
+                {
+                    <p style="color:green">پیشنهاد پکسان</p>
+                }
+                else
+                {
+                    <p>-</p>
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tax)
+            </td>
+            <td>
+                <a class="btn btn-sm btn-warning form-control" href="~/Admin/Products/Edit/@item.ProductId">
+                    ویرایش
+                </a>
+
+
+
+                <a class="btn btn-sm btn-danger form-control" href="~/Admin/Products/Delete/@item.ProductId">
+                   حذف
+                </a>
+
+                <a class="btn btn-sm btn-success form-control" href="~/Admin/Comments/Index/@item.ProductId">
+                    نظــرات
+                </a>
+                <br />
+
+
+
+
+
+                <a class="btn btn-sm btn-primary form-control" href="~/Admin/Files/Index/@item.ProductId">
+                    تصاویر محصول
+                </a>
+                <br />
+                <a class="btn btn-sm btn-info form-control" href="~/Admin/Features/Index/@item.ProductId">
+                    ویژگی محصول
+                </a>
+
+
+                <br />
+                @using (Ajax.BeginForm("SendNewsLetter", "Products", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "_baskets", InsertionMode = InsertionMode.Replace, Confirm = "پیام ارسال شود؟", OnSuccess = "sended" }))
+                {
+                    <button type="submit" name="send" class="btn btn-sm btn-default form-control" value="@item.ProductId">
+                        ارسال به خبرنامه
+                    </button>
+                }
+            </td>
+
+        </tr>
+    }
+
+</table>
+
+
+
+@using (Html.BeginForm())
+{
+    <ul class="pagination">
+        @for (int i = 1; i <= ViewBag.pageCount; i++)
+        {
+            <li>
+                <button type="submit" name="pageid" class="@(i == ViewBag.pageid ? "btn btn-info" : "btn")" value="@i">@i</button>
+            </li>
+        }
+    </ul>
+}
+
+
+
+
+@section script
+{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+    <script>
+        function sended(ids) {
+            //alert(ids);
+            $("#tr_" + ids).css("background-color", "#999999");
+
+        }
+    </script>
+}

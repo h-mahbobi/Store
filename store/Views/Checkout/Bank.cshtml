@@ -1,0 +1,23 @@
+﻿
+@{
+    ViewBag.Title = "Bank";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div style="height:500px">
+    <br />
+    <br />
+    <hr/>
+    <h3>درگاه بانک</h3>
+    <br />
+    <hr/>
+    
+    @using (Html.BeginForm())
+    {
+   
+        <a class="btn btn-success" href="~/Checkout/Payment/@ViewContext.RouteData.Values["id"]"> پرداخت</a>
+        <a class="btn btn-default" href="~/Basket/Basket">لغو پرداخت</a>
+    }
+
+
+</div>
+

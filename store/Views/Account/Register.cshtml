@@ -1,0 +1,85 @@
+﻿@model store.ViewModels.RegisterViewModel
+@using CaptchaMvc.HtmlHelpers
+@using CaptchaMvc
+@{
+    ViewBag.Title = "ثبت نام در سایت";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Content/accountstyle/jslogin.js"></script>
+<link href="~/Content/accountstyle/stylelogin.css" rel="stylesheet" />
+<br />
+<br />
+<br />
+<br />
+<div class="container">
+    <div class="card card-container text-center">
+        <img id="profile-img" class="profile-img-card" src="~/Content/accountstyle/register.png" />
+
+
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <h3 style="text-align:center">ثبت نام</h3>
+            <hr />
+            @*<div class="form-horizontal">
+            <hr />*@
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+            @Html.EditorFor(model => model.Fname, new { htmlAttributes = new { @class = "form-control custome text-center", @style = "dirction:ltr", placeholder = "نام" } })
+            @*<input type="email" id="inputEmail" name="Email" class="form-control" placeholder="ایمیل" required autofocus>*@
+            @Html.ValidationMessageFor(model => model.Fname, "", new { @class = "text-danger" })
+            <br />
+
+            @Html.EditorFor(model => model.Lname, new { htmlAttributes = new { @class = "form-control custome text-center", @style = "dirction:ltr", placeholder = "نام خانوادگی" } })
+            @*<input type="email" id="inputEmail" name="Email" class="form-control" placeholder="ایمیل" required autofocus>*@
+            @Html.ValidationMessageFor(model => model.Lname, "", new { @class = "text-danger" })
+            <br />
+
+            @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control custome text-center", @style = "dirction:ltr", placeholder = "*********09" } })
+            @*<input type="email" id="inputEmail" name="Email" class="form-control" placeholder="ایمیل" required autofocus>*@
+            @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+            <br />
+
+            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control custome text-center", @style = "dirction:ltr", placeholder = "ایمیل" } })
+            @*<input type="email" id="inputEmail" name="Email" class="form-control" placeholder="ایمیل" required autofocus>*@
+            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            <br />
+            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control custome text-center", @style = "dirction:ltr", placeholder = "رمز عبور" } })
+            @*<input type="password" id="inputPassword" name="Password" class="form-control" placeholder="رمز عبور" required>*@
+            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+            <br />
+            @Html.EditorFor(model => model.RePassword, new { htmlAttributes = new { @class = "form-control custome text-center", @style = "dirction:ltr", placeholder = "تکرار رمز عبور" } })
+            @*<input type="password" id="inputPassword" name="RePassword" class="form-control" placeholder="تکرار رمز عبور" required>*@
+            @Html.ValidationMessageFor(model => model.RePassword, "", new { @class = "text-danger" })
+
+            <hr class="style-two" />
+
+            @Html.Captcha(5, "chapcha")
+            <br />
+            <p class="Error" style="color:red">
+                @ViewBag.ErrMessage
+            </p>
+
+            <br />
+            <input type="submit" value="ثبت نام" class="btn btn-lg btn-primary btn-block btn-signin" />
+
+
+        }
+
+
+    </div><!-- /card-container -->
+</div><!-- /container -->
+
+
+@if (ViewBag.Message2 != null)
+{
+    <script src="~/Scripts/sweetalert.js"></script>
+    <script type="text/javascript">
+        window.onload = function () {
+            swal("@ViewBag.Message2", "", "warning");
+            };
+
+    </script>
+}

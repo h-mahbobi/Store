@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title </title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/bootstrap-rtl.min.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.6.2.js"></script>
+    <link href="~/css/style.css" rel="stylesheet" />
+    <link href="~/Content/fonts/fonts.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/Content/themes/alertify.core.css" />
+    <link rel="stylesheet" href="~/Content/themes/alertify.default.css" id="toggleCSS" />
+    <link href="~/Content/allPanel.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="~/"><span class="navbar-brand">فروشگاه</span></a>
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="~/Admin/GroupProducts/index">محصولات</a></li>
+
+                    <li><a href="~/Admin/Users/index"> کاربران</a></li>
+                    <li><a href="~/Admin/Factors/index">لیست خرید</a></li>
+
+
+                    <li><a href="~/Admin/SearchLogs/index"> جستجوی کاربران</a></li>
+               
+                    <li><a href="~/Admin/ProductRequests/index"> در خواست کالا</a></li>
+                    <li><a href="~/Admin/NewsLeters/index"> خبرنامه</a></li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="false" aria-expanded="true">گزارشات آماری <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="~/Admin/logs/index"> آمار بازدید </a></li>
+                            <li><a href="~/Admin/logs/ProductView">آمار محصولات</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="false" aria-expanded="true">صفحات <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="~/Admin/regulations/index">قوانین و مقررات</a></li>
+                            <li><a href="~/Admin/howtoworks/index">پک سان چگونه کار میکند</a></li>
+                            <li><a href="~/Admin/Businesses/index">کسب وکار شما در پکسان </a></li>
+                            <li><a href="~/Admin/Abouts/index">درباره ما</a></li>
+                            <li><a href="~/Admin/Contacts/index">ارتباط با ما</a></li>
+                            <li><a href="~/Admin/sliders/index"> اسلاید</a></li>
+                            <li><a href="~/Admin/Laws/index"> شرایط استفاده</a></li>
+                        </ul>
+                    </li>
+
+
+
+
+
+                    <li><a href="~/Admin/Account/ChangePassword">تغییر رمز </a></li>
+                    <li><a href="@Url.Action("LogOff", "Account", new { area = "" })">خروج</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer></footer>
+    </div>
+
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    @RenderSection("script", false)
+    @RenderSection("alert", false)
+</body>
+</html>

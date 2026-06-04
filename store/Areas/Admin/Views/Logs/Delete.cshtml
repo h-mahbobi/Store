@@ -1,0 +1,91 @@
+﻿@model Log
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<br />
+<br />
+<br />
+<br />
+<div class="row">
+    <div class="col-md-6"><p style="font-size:28px;font-weight:bold">Title</p></div>
+    <div class="col-md-6 text-left">
+       
+    </div>
+</div>
+<hr />
+
+<h3 style="text-align:right;direction:rtl">رکورد انتخاب شده حذف شود ؟</h3>
+
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Action)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Action)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IpAddress)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IpAddress)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.InsertDateTime)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.InsertDateTime)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Browser)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Browser)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SessionGroup)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SessionGroup)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UserName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UserName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Descriptions)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Descriptions)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+    <div class="form-actions no-color">
+        <input type="submit" value="حذف" class="btn btn-danger" style="width:85px" />
+        <a href="../index" class="btn btn-warning" style="width:85px">بازگشت </a>
+    </div>
+    }
+

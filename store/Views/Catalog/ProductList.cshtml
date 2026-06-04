@@ -1,0 +1,235 @@
+﻿@model VmProductsGroups
+
+
+
+<div class="col-md-3">
+
+    <div class="col-md-12" style="display:block">
+        <div class="panel panel-info">
+
+            <div class="panel-heading" style="background-color:#f7f5f3!important;color:black!important;color:#333333!important;height:52px;font-weight:bold!important;font-size:16px!important;padding-top:15px;">
+                لیست گروهها
+            </div>
+            <div class="panel-body">
+                @using (Ajax.BeginForm("ProductList", "Catalog", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "products", InsertionMode = InsertionMode.Replace, LoadingElementId = "loading", OnComplete = "setPriceValue2" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button style="color:#ff6e03" type="submit" name="id" class="btn-link" value="@ViewBag.currentparent">
+                        <span class="glyphicon glyphicon-share-alt"></span>  بازگشت
+                    </button>
+                    <br />
+
+
+
+                    foreach (var item in Model.GroupProducts.Where(a => a.DeleteFlag == false))
+                    {
+                        if (item.GroupProductId != ViewBag.currentid)
+                        {
+                            <button style="color:#ff6e03;" type="submit" name="id" class="btn-link" value="@item.GroupProductId">
+                                <span class="glyphicon glyphicon-minus">  </span>
+                                @item.Title
+                            </button>
+                            <br />
+                        }
+                        else
+                        {
+                            <h3 style="text-align:center;width:100%;"> @item.Title</h3>
+                        }
+                    }
+                }
+            </div>
+
+        </div>
+
+        <div class="panel panel-info">
+
+            <div class="panel-heading" style="background-color:#f7f5f3!important;color:black!important;color:#333333!important;height:52px;font-weight:bold!important;font-size:16px!important;padding-top:15px;">
+                فیلتر
+            </div>
+            <div class="panel-body">
+                @using (Ajax.BeginForm("ProductList", "Catalog", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "products", InsertionMode = InsertionMode.Replace, LoadingElementId = "loading", OnComplete = "setPriceValue2" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <input type="text" class="form-control" id="title" name="title" value="@Model.title" placeholder="جستجوی کالا" />
+
+                    <br />
+                    <div style="direction:ltr!important;width:98%;">
+                        <input style="color:#ff6e03 !important" type="text" id="rangePrimary" name="price" value="" />
+                        <p style="color:#ff6e03 !important" id="priceRangeSelected"></p>
+                        <br />
+
+                    </div>
+                    <label class="container2">
+                        فقط کالا های موجود
+                        <input type="checkbox" name="isamount" class="" value="checked" @Model.isamount />
+                        <span style="margin-right:5px" class="checkmark"></span>
+                    </label>
+
+                    <br />
+                    <label class="container2">
+                        کالا های دارای تخفیف
+                        <input type="checkbox" name="isoff" class="" value="checked" @Model.isoff />
+                        <span style="margin-right:5px" class="checkmark">    </span>
+                    </label>
+
+                    <br />
+                    <br />
+                    <button type="submit" name="id" class="btn btn-success2" value="@Model.id" style="width:98%">اعمال</button>
+
+
+                }
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<div class="col-md-9">
+
+    <div class="panel panel-info">
+        <div class="panel-body">
+            <div class="col-md-6">
+                @{
+                    Ctx db3 = new Ctx();
+                    <b>خانه</b>
+                    <b>/</b>
+                    foreach (var item in ViewBag.mylist)
+                    {
+                        int groupid = Convert.ToInt32(item);
+                        var title = db3.GroupProducts.Where(a => a.GroupProductId == groupid).Select(b => b.Title).SingleOrDefault();
+                        <b>@title</b>
+                        <b>/</b>
+                    }
+
+                }
+                <div id="loading" style="display:none;position:fixed;vertical-align:middle;text-align:center;width:100%;height:400px;z-index:1001;top:200px;left:0px;">
+                    <img src="~/images/shopping-transparent-animated-gif.gif" width="200px" />
+                </div>
+
+                <h2 style="text-align:right;width:100%;padding:10px 0 10px 0;border-radius:10px;color:#ff6e03"> @ViewBag.current</h2>
+            </div>
+            <div class="col-md-6 hidden-xs hidden-sm">
+                @using (Ajax.BeginForm("ProductList", "Catalog", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "products", InsertionMode = InsertionMode.Replace, LoadingElementId = "loading", OnComplete = "setPriceValue2" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="title" value="@Model.title" />
+                    <input type="hidden" name="price" class="" value="@Model.price" />
+                    <input type="hidden" name="isamount" value="@Model.isamount" />
+                    <input type="hidden" name="isoff" class="" value="@Model.isoff" />
+                    <input type="hidden" name="id" class="" value="@Model.id" />
+
+                    <button type="submit" name="order" value="news" class="@(Model.order=="news" ? "btn btn-info" : "btn")">جدیدترین </button>
+                    <button type="submit" name="order" value="sale" class="@(Model.order=="sale" ? "btn btn-info" : "btn")">پرفروش ترین </button>
+                    <button type="submit" name="order" value="expensive" class="@(Model.order=="expensive" ? "btn btn-info" : "btn")">گران ترین</button>
+                    <button type="submit" name="order" value="cheap" class="@(Model.order=="cheap" ? "btn btn-info" : "btn")">ارزان ترین</button>
+                }
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row" id="temp">
+        @{
+            store.Ctx db = new Ctx();
+            bool tempGold = true;
+            int soldcount;
+        }
+
+        @foreach (var item in Model.Products.Where(a => a.DeleteFlag == false))
+        {
+            if (db.FactorDetails.Any(a => a.ProductId == item.ProductId))
+            {
+                var sumProductsold = db.FactorDetails.Where(a => a.ProductId == item.ProductId).Sum(b => b.Count);
+                soldcount = sumProductsold;
+            }
+            else
+            {
+                soldcount = 0;
+            }
+
+            bool temp = false;
+            <div class="col-md-4 col-lg-4" style="margin-bottom:30px">
+                <a class="pro" href="~/Catalog/ProductDetail/@item.ProductId">
+                    <div class="panel panel-primary">
+
+                        @if (item.Amount == 0)
+                        {
+                            temp = true;
+                            <div class="soldout">
+                                <img src="~/images/soldout.png" width="100%" />
+                            </div>
+                        }
+
+
+
+                        <div class="panel-body" style="text-align:center !important;">
+                            <img style="height:150px !important" src="~/Image/Product/@item.Image" />
+                            <div class="soldcount"> تعداد فروخته شده :@soldcount</div>
+
+                        </div>
+
+                        <div class="panel-footer" style="height:90px !important;">
+
+                            <div class="text-center">
+                                @item.Title
+                            </div>
+
+                            @if (item.Discount != "0" && temp == false)
+                            {
+                                <strike style="color:gray">   @item.Price تومان</strike>
+                                <br />
+                                @item.PriceAfterDiscount
+                                <text>تومان</text>
+                            }
+                            else
+                            {
+                                @item.Price <text>تومان</text>
+
+                            }
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+
+
+        }
+
+
+    </div>
+    <div>
+
+
+        @using (Ajax.BeginForm("ProductList", "Catalog", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "products", InsertionMode = InsertionMode.Replace, LoadingElementId = "loading", OnComplete = "setPriceValue2" }))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="title" value="@Model.title" />
+            <input type="hidden" name="price" class="" value="@Model.price" />
+            <input type="hidden" name="isamount" value="@Model.isamount" />
+            <input type="hidden" name="isoff" class="" value="@Model.isoff" />
+            <input type="hidden" name="id" class="" value="@Model.id" />
+            <input type="hidden" name="order" class="" value="@Model.order" />
+
+            <ul class="pagination">
+                @for (int i = 1; i <= ViewBag.pagecount; i++)
+                {
+                    <li>
+                        <button type="submit" name="pageid" class="@(i == Model.pageid ? "btn btn-info" : "btn")" value="@i">@i</button>
+                    </li>
+                }
+            </ul>
+        }
+
+    </div>
+</div>
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+﻿@model IEnumerable<store.Models.Contact>
+<style>
+    #linkfooter li a:hover {
+        color: orange !important;
+    }
+</style>
+<ul id="linkfooter">
+    @foreach (var item in Model)
+    {
+    <li><a class="linkfooter" style="display:block;margin-bottom:10px; font-family:yekanweb,num;color:black" href="@item.url"><img src="~/Image/Contact/@item.IconImage" width="20px" /> @item.Text</a></li>
+       
+    }
+</ul>

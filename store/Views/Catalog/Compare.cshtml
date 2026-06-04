@@ -1,0 +1,163 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewBag.Title = "مقایسه محصولات";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    store.Ctx db = new Ctx();
+
+}
+<div class="container" style="margin-top:20px;">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-heading">
+                <h2 class="panel-title" style="text-align:center;"> لیست مقایسه  </h2>
+                <hr class="style-two" />
+            </div>
+            <div class="panel-body">
+                <div class="row" id="temp">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-4 col-lg-3" style="margin-bottom:30px">
+
+
+                            <div class="panel panel-primary">
+                                <div class="myclose">
+                                    <a href="/Catalog/DeleteCompare/@item.ProductId">
+                                        <img src="~/images/close.png" />
+                                    </a>
+                                </div>
+                                <div class="panel-body" style="text-align:center !important;">
+                                    <img width="100%" height="150px" src="~/Image/Product/@item.Image" />
+                                </div>
+
+                                <div class="panel-footer">
+                                    <div class="row">
+                                        <div class="panel-heading" style="text-align:center !important;">
+                                            @item.Title
+                                        </div>
+                                        <div class="col-xs-12">
+                                            @if (item.Discount != "0")
+                                            {
+                                                <strike style="color:gray">   @item.Price تومان</strike>
+                                                <br />
+                                                @item.PriceAfterDiscount
+                                                <text>تومان</text>
+                                            }
+                                            else
+                                            {
+                                                @item.Price <text>تومان</text>
+                                                <br />
+                                                <br />
+                                            }
+
+                                        </div>
+
+                                        <div class="col-xs-12 text-center">
+
+                                            <a class="btn btn-info" href="~/Catalog/ProductDetail/@item.ProductId">
+                                                مشاهده و خرید
+                                            </a>
+
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+
+                    @if (Model.Count() < 4)
+                    {
+                        var groupid = ViewBag.groupId;
+                        if (ViewBag.groupId == 0)
+                        {
+                            groupid = Model.Select(a => a.GroupProductId).FirstOrDefault();
+                        }
+
+                        <div class="col-md-4 col-lg-3" style="margin-bottom:30px">
+                            <a onclick="selectAnother(@groupid)" class="pro" href="#">
+                                <div class="panel panel-primary">
+
+                                    <div class="panel-body" style="text-align:center !important;">
+                                        <img width="100%" height="270px" src="~/images/backcompare.jpg" />
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <h2>مشخصات کلی</h2>
+    <hr class="style-two" />
+    <div class="row">
+        @foreach (var item2 in Model)
+        {
+            <div class="col-md-3">
+                <table class="table-hover table-bordered">
+                    @foreach (var item3 in item2.Features)
+                    {
+                        <thead>
+                            <tr>
+                                <td class="col-lg-3" style="background-color:#dedede" colspan="@Model.Count()">
+
+                                    <b>@item3.Title</b>
+
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="col-lg-3">
+
+
+                                    <b>@item3.Desc</b>
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    }
+                </table>
+            </div>
+        }
+    </div>
+
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog customModal" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Modal title</h4>
+            </div>
+            <div class="modal-body" id="myModalBody">
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--End Modal -->
+
+@section script
+{
+    <script src="~/Scripts/modal.js"></script>
+    <script>
+        function selectAnother(id) {
+            $.get("/Catalog/CompareList/" + id, function (result) {
+                $("#myModal").modal();
+                $("#myModalLabel").html("ویرایش صفحه");
+                $("#myModalBody").html(result);
+            });
+        }
+    </script>
+}

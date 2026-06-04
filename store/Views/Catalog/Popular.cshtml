@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Product>
+
+
+
+@if (Model.ToList().Count>0)
+{
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3 class="panel-title" style="text-align:center;"> محبوب ترین ها  </h3>
+            <hr class="style-two" />
+        </div>
+        <div class="panel-body">
+            <div class="row" id="temp">
+
+                @{
+                    store.Ctx db = new Ctx();
+                    bool tempGold = true;
+                    int soldcount;
+                }
+
+                @foreach (var item in Model.Where(a => a.DeleteFlag == false))
+                {
+
+                    tempGold = false;
+                    if (db.FactorDetails.Any(a => a.ProductId == item.ProductId))
+                    {
+                        var sumProductsold = db.FactorDetails.Where(a => a.ProductId == item.ProductId).Sum(b => b.Count);
+                        soldcount = sumProductsold;
+                    }
+                    else
+                    {
+                        soldcount = 0;
+                    }
+
+                    bool temp2 = false;
+                    <div class="col-md-4 col-lg-3">
+                        <a class="pro" href="~/Catalog/ProductDetail/@item.ProductId">
+                            <div class="panel panel-primary">
+                                @if (item.Amount == 0)
+                                {
+                                    temp2 = true;
+                                    <div class="soldout">
+                                        <img src="~/images/soldout.png" width="100%" />
+                                    </div>
+                                }
+
+                                <div class="panel-body" style="text-align:center !important;">
+                                    <img height="150px" src="~/Image/Product/@item.Image" />
+                                    <div class="soldcount"> تعداد فروخته شده :@soldcount</div>
+                                </div>
+
+
+                                <div class="panel-footer">
+                                    <div class="row">
+                                        <div class="panel-heading" style="text-align:center">
+                                            @item.Title
+                                        </div>
+                                        <div class="col-xs-6">
+                                            @if (item.Discount != "0" && temp2 == false)
+                                            {
+                                                <strike>   @item.Price تومان</strike>
+                                                <br />
+                                                @item.PriceAfterDiscount
+                                            }
+                                            else
+                                            {
+                                                @item.Price <text>تومان</text>
+                                                <br />
+                                                <br />
+                                            }
+                                        </div>
+                                        <div class="col-xs-6 text-left">
+
+
+
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+
+                }
+
+
+            </div>
+        </div>
+    </div>
+}

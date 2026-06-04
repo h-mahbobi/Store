@@ -1,0 +1,51 @@
+﻿@model IEnumerable<store.Models.Contact>
+
+@{
+    ViewBag.Title = "مدیریت ارتباط با ما";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br />
+<br />
+<br />
+<h3>مدیریت ارتباط با ما</h3>
+<hr class="style-two" />
+<p>
+    <a class="btn btn-success btn-sm" href="~/Admin/Contacts/Create">ایجاد ارتباط با ما</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IconImage)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+
+
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                <img src="/Image/Contact/@item.IconImage" class="thumbnail" style="max-width: 120px" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+
+            <td>
+                <a class="btn btn-sm btn-warning" href="~/Admin/Contacts/Edit/@item.ContactId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                <a class="btn btn-sm btn-danger" href="~/Admin/Contacts/Delete/@item.ContactId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,61 @@
+﻿@model IEnumerable<store.Models.NewsLeter>
+
+@{
+    /**/
+
+    ViewBag.Title = "خبرنامه";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<br />
+<br />
+<br />
+<h3>مدیریت خبرنامه</h3>
+
+<hr class="style-two" />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegisterDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @item.RegisterDate.ToString("yyyy/MM/dd")
+            </td>
+            <td class="text-left">
+
+                <a class="btn btn-sm btn-danger" href="Delete/@item.NewsLeterId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>
+
+
+
+@using (Html.BeginForm())
+{
+    <ul class="pagination">
+        @for (int i = 1; i <= ViewBag.pageCount; i++)
+        {
+            <li>
+                <button type="submit" name="pageid" class="@(i == ViewBag.pageid ? "btn btn-info" : "btn")" value="@i">@i</button>
+            </li>
+        }
+    </ul>
+}

@@ -1,0 +1,178 @@
+﻿@model IEnumerable<GroupProduct>
+
+@{
+
+
+    ViewBag.Title = "محصولات";
+}
+<br />
+<br />
+<br />
+<br />
+<h3> محصولات @ViewBag.grouptitle</h3>
+<hr class="style-two" />
+
+@if (Request.QueryString["Create"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ثبت با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["Edit"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ویرایش با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["error"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در ارسال اطلاعات");
+        </script>
+    }
+
+}
+else if (Request.QueryString["empty"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("تصویر محصول باید انتخاب شود");
+        </script>
+    }
+
+}
+
+else if (Request.QueryString["format"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در فرمت تصویر");
+        </script>
+    }
+
+}
+else if (Request.QueryString["delete"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("حذف با موفقیت انجام شد");
+        </script>
+    }
+
+}
+<p>
+
+    <a class="btn btn-success btn-sm" href="~/Admin/GroupProducts/Create/@ViewBag.id">ثبت جدید</a>
+
+    <a class="btn btn-success btn-sm" href="~/Admin/GroupProducts/index/@ViewBag.PreId">مرحله قبل</a>
+    <a class="btn btn-success btn-sm" href="~/Admin/GroupProducts/index">لیست اصلی</a>
+    <div class="badge" style="width:200px;float:left;font-weight:bold; ">
+        @ViewBag.title3  -  @ViewBag.title2
+    </div>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ParentId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Icon)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InFooter)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GroupImageIndex)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Title)
+        </td>
+        <td>
+            @if (item.Image != null)
+            {
+                <img src="/Image/GroupProduct/@item.Image" class="thumbnail" style="max-width: 120px" />
+            }
+            else
+            {
+                <img src="/Images/noimage.png" class="thumbnail" style="max-width: 120px" />
+            }
+        </td>
+        <td>
+            @ViewBag.title2
+        </td>
+        <td>
+            @if (item.Icon != null)
+            {
+                <img src="/Image/GroupProduct/icon/@item.Icon" class="thumbnail" style="max-width: 50px" />
+            }
+            else
+            {
+                <img src="/Images/noimage.png" class="thumbnail" style="width: 20px" />
+            }
+        </td>
+        <td>
+
+            @Html.DisplayFor(modelItem => item.InFooter)
+        </td>
+
+        <td>
+
+            @Html.DisplayFor(modelItem => item.GroupImageIndex)
+        </td>
+
+        <td>
+            <a class="btn btn-sm btn-warning" href="~/Admin/GroupProducts/Edit/@item.GroupProductId">
+                <i class="glyphicon glyphicon-edit"></i>
+            </a>
+
+
+
+            <a class="btn btn-sm btn-danger" href="~/Admin/GroupProducts/Delete/@item.GroupProductId">
+                <i class="glyphicon glyphicon-trash"></i>
+            </a>
+
+            <a class="btn btn-sm btn-primary" href="~/Admin/GroupProducts/Index/@item.GroupProductId">
+                <i class="glyphicon glyphicon-link"></i>
+            </a>
+            <a class="btn btn-sm btn-success" href="~/Admin/Products/Index/@item.GroupProductId">
+                محصول
+            </a>
+
+
+        </td>
+    </tr>
+    }
+
+</table>

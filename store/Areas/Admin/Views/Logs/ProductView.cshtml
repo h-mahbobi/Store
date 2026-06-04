@@ -1,0 +1,51 @@
+﻿@model List<store.ViewModels.ProductView>
+
+
+@{
+    ViewBag.Title = "تعداد بازدید محصولات";
+    
+}
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-rtl.min.css" rel="stylesheet" />
+<link href="~/Content/fonts/fonts.css" rel="stylesheet" />
+
+
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<div class="container" style="font-family:webyekan">
+
+    <h5 style="background-color:orange;color:black;padding:3px">تعداد بازدید</h5>
+    <h5 style="background-color:#539643;color:black;padding:3px">تعداد فروش</h5>
+    <hr />
+    <table class="table table-hover table-striped table-bordered">
+        <tr style="font-weight:bold!important;background-color:gray!important;color:white!important">
+            <th style="font-weight:bold!important;background-color:dimgray!important;color:white!important">عنوان</th>
+            <th style="font-weight:bold!important;background-color:dimgray!important;color:white!important">
+
+                <strong>   تعداد</strong> ( بازدید / فروش) 
+            </th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            string view = item.TotalView + "px";
+            string sale = item.TotalSale + "px";
+            <tr>
+                <td width="300px">@item.ProductTitle</td>
+                <td width="600px">
+                    <div style="background-color:orange;color:black;width:@view;">@item.TotalView</div>
+                    <div style="background-color:#539643;color:black;width:@sale;">@item.TotalSale</div>
+                </td>
+            </tr>
+        }
+    </table>
+
+
+
+
+</div>
+    <script src="~/js/canvasjs.min.js"></script>
+

@@ -1,0 +1,22 @@
+﻿@model Product
+
+
+<div class="container" style=" margin: 0 auto;
+    font-family:Tahoma;
+    direction:rtl !important;">
+    
+        <div>
+            <h2>محصول جدید پکسان</h2>
+            <h3>کاربر محترم! کالای جدید زیربه فروشگاه پکسان اضافه شد. لطفا برای مشاهده اطلاعات بیشتر ویاخرید کالای مذکور به لینک زیر مراجعه فرمایید</h3>
+            <h3 style="color:red;">@Model.Title</h3>
+            <img style="width:400px" src="http://packsun.ir/Image/Product/@Model.Image" />
+            <div style="text-align:justify;">
+                @Model.Desc
+                
+            </div>
+            <div style="width:200px;height:40px;padding:7px 0 0 0;color:white;text-align:center;background-color:orangered;border-radius:20px;" >
+                <a style="text-decoration:none;color:white" href="http://packsun.ir/default/productdetail/@Model.ProductId">مشاهده و خرید محصول</a>
+            </div>
+        </div>
+   
+</div>

@@ -1,0 +1,22 @@
+﻿@model store.Models.About
+@{
+    ViewBag.Title = "درباره ما";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container" style="margin-top:150px;margin-bottom:150px;">
+    <div class="row">
+        <div class="col-md-12" style="text-align:center;margin:0 auto !important;">
+            <h3 style="text-align:center;margin-bottom:30px;">@Model.Title</h3> 
+            <img src="~/Image/about/@Model.Image" class="img-thumbnail img-responsive" style="margin-bottom:50px;" />
+        </div>
+        <div class="col-md-12" style="direction:rtl;text-align:justify;line-height:30px;padding:0 80px 0 80px">
+            @Html.Raw(Server.HtmlDecode(Model.Text))
+        </div>
+    </div>
+</div>
+
+
+
+

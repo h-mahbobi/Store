@@ -1,0 +1,72 @@
+﻿@model IEnumerable<SearchLog>
+
+@{
+    ViewBag.Title = " جستجوی کاربران";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@{
+    Ctx db = new Ctx();
+
+}
+<style>
+    table th {
+        text-align: center;
+    }
+
+    h3 {
+        font-family: yekanweb !important;
+    }
+</style>
+
+<br />
+<br />
+<br />
+<br />
+<h3> جستجوی کاربران</h3>
+<hr class="style-two" />
+<table class="table table-striped text-center">
+    <thead>
+        <tr>
+            <th>نام و نام خانوادگی</th>
+            <th class="text-center">
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th class="text-center">
+                @Html.DisplayNameFor(model => model.InsertDateTime)
+            </th>
+
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @{
+
+                    if (item.UserId != null)
+                    {
+                        var userid = item.users.UserId;
+                        var fname = db.UserProfiles.Where(a => a.UserId == item.UserId).Select(b => b.Fname).FirstOrDefault();
+                        var lname = db.UserProfiles.Where(a => a.UserId == item.UserId).Select(b => b.Lname).FirstOrDefault();
+
+                        <b>@fname @lname</b>
+                    }
+
+                    else
+                    {
+                        <b> ناشناس </b>
+                    }
+
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsertDateTime)
+            </td>
+
+        </tr>
+    }
+
+</table>

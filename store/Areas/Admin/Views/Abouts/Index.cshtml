@@ -1,0 +1,49 @@
+﻿@model IEnumerable<store.Models.About>
+
+@{
+    ViewBag.Title = "مدیریت درباره ما";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br />
+<br />
+<br />
+<h3>مدیریت درباره ما</h3>
+<hr class="style-two" />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+
+
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                <img src="/Image/about/@item.Image" class="thumbnail" style="max-width: 120px" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+
+
+            <td>
+                <a class="btn btn-sm btn-warning" href="~/Admin/Abouts/Edit/@item.AboutId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                @*<a class="btn btn-sm btn-danger" href="~/Admin/Abouts/Delete/@item.AboutId">
+                        <i class="glyphicon glyphicon-trash"></i>
+                    </a>*@
+            </td>
+        </tr>
+    }
+
+</table>

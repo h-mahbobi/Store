@@ -1,0 +1,99 @@
+﻿@model IEnumerable<ProductRequest>
+
+@{
+    ViewBag.Title = "درخواست موجودی";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<br />
+<br />
+<br />
+<h3>درخواست موجودی</h3>
+
+<hr class="style-two" />
+<div class="row">
+    <div class="col-md-6"><p style="font-size:28px;font-weight:bold"></p></div>
+
+</div>
+<br />
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <select name="filter" style="width:200px;height:35px;">
+        <option value="0">همه موارد</option>
+        <option value="1">کالاهای درخواستی نا موجود   </option>
+        <option value="2"> کالاهای درخواستی موجود شده </option>
+    </select>
+    <button class="btn btn-success" type="submit">اعمال فیلتر</button>
+
+}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Product.Title)
+            </th>
+            <th>
+                موجودی
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RequestDate)
+            </th>
+            <th>
+                اطلاع رسانی شده
+            </th>
+            <th></th>
+        </tr>`
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr id="tr_@item.ProductRequestId">
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Users.Email)
+            </td>
+            <td>
+                @Utilities.Utils.ToPersianDate(item.RequestDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SendMessage)
+            </td>
+            <td class="text-left">
+
+                @using (Ajax.BeginForm("SendMessage", "ProductRequests", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "_baskets", InsertionMode = InsertionMode.Replace,Confirm="پیام ارسال شود؟", OnSuccess = "sended" }))
+                {
+                    <button name="send" value="@item.ProductRequestId" class="btn btn-info" type="submit">ارسال پیام</button>
+
+                    <a class="btn btn-sm btn-danger" href="~/Admin/ProductRequests/Delete/@item.ProductRequestId">
+                        <i class="glyphicon glyphicon-trash"></i>
+                    </a>
+                }
+            </td>
+        </tr>
+    }
+
+</table>
+
+
+@section script
+{
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+    <script>
+        function sended(ids) {
+            //alert(ids);
+            $("#tr_" + ids).css("background-color", "#999999");
+
+        }
+    </script>
+}

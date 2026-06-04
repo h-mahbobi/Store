@@ -1,0 +1,24 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio
+**/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+packages/
+
+# Publish artifacts
+*.pubxml.user
+
+# Secrets — use Web.config.example as template
+store/Web.config
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

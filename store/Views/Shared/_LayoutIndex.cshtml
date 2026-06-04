@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <script src="~/Scripts/modernizr-2.6.2.js"></script>
+
+
+
+    <script type="application/x-javascript">
+        addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false);
+               function hideURLbar(){ window.scrollTo(0,1); } </script>
+    <!--//for-mobile-apps -->
+    <!--Custom Theme files -->
+
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-rtl.min.css" rel="stylesheet" />
+    <link href="~/css/style.css" rel="stylesheet" type="text/css" media="all" />
+    <link rel="stylesheet" href="~/css/flexslider.css" type="text/css" media="screen" />
+    <link href="~/Content/fonts/fonts.css" rel="stylesheet" />
+    <!--//Custom Theme files -->
+    <!--ترجمه شده توسط مرجع تخصصی برنامه نویسان-->
+    <!--js-->
+    <script src="~/js/jquery-1.11.1.min.js"></script>
+    <script src="~/js/modernizr.custom.js"></script>
+    <!--//js-->
+    <!--cart-->
+    <script src="~/js/simpleCart.min.js"></script>
+    <!--cart-->
+    <!--web-fonts-->
+    <link href='//fonts.googleapis.com/css?family=Raleway:400,100,100italic,200,200italic,300,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic' rel='stylesheet' type='text/css'>
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic,800,800italic' rel='stylesheet' type='text/css'>
+    <link href='//fonts.googleapis.com/css?family=Pompiere' rel='stylesheet' type='text/css'>
+    <link href='//fonts.googleapis.com/css?family=Fascinate' rel='stylesheet' type='text/css'>
+    <!--web-fonts-->
+    <!--animation-effect-->
+    <link href="~/css/animate.min.css" rel="stylesheet">
+
+    <script src="~/js/wow.min.js"></script>
+
+    @*<link rel="stylesheet" href="~/Content/themes/alertify.core.css" />
+        <link rel="stylesheet" href="~/Content/themes/alertify.default.css" id="toggleCSS" />*@
+
+
+    @*<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/bootstrap.min.css" />*@
+    <link href="~/css/slider.css" rel="stylesheet" />
+
+    <script>
+        new WOW().init();
+    </script>
+    <!--//animation-effect-->
+    <!--start-smooth-scrolling-->
+    <script type="text/javascript" src="~/js/move-top.js"></script>
+    <script type="text/javascript" src="~/js/easing.js"></script>
+    <script type="text/javascript">
+        jQuery(document).ready(function ($) {
+            $(".scroll").click(function (event) {
+                event.preventDefault();
+                $('html,body').animate({ scrollTop: $(this.hash).offset().top }, 1000);
+            });
+        });
+    </script>
+
+    <link href="~/Content/search.css" rel="stylesheet" />
+    <link href="~/css/custom.css" rel="stylesheet" />
+
+
+    <link href="~/css/alertyfynew.css" rel="stylesheet" />
+    @*<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css" />*@
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css" />
+    @*<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/semantic.min.css" />*@
+    <style>
+        .topheader a {
+            color:orangered!important;
+            padding-right:10px;
+        }
+    </style>
+</head>
+<body>
+    @{
+        store.Ctx db = new Ctx();
+        string rolename = null;
+        if (Session["userid"] != null)
+        {
+            var roleid = db.Users.Find(Session["userid"]).RoleId;
+            rolename = db.Roles.Find(roleid).RoleName;
+        }
+    }
+
+    <div class="topheader" style="border-bottom:3px solid #ff6a00">
+        <!--header-one-->
+        <div class="container">
+            <div class="row">
+                <div class="col-md-9 col-xs-12 col-sm-12 fadeInRight animated" data-wow-delay=".5s" style="padding:20px 0 20px 0;">
+
+                    @if (Session["userid"] != null && rolename == "admin")
+                    {
+                        <p>
+                            <a href="~/Admin/GroupProducts/Index"><i class="glyphicon glyphicon-th-list"><span style="font-family:yekanweb !important;padding:10px 5px">مدیریت</span></i></a>
+
+                            <a href="@Url.Action("LogOff", "Account")"><i class="glyphicon glyphicon-log-out"><span style="font-family:yekanweb !important;padding:10px 5px">خروج</span></i></a>
+                        </p>
+                    }
+                    else if (Session["userid"] != null && rolename == "user")
+                    {
+                        <p>
+
+                            <a href="~/User/UserProfiles/Index"><i class="glyphicon glyphicon-th-list"><span style="font-family:yekanweb !important;padding:10px 5px">پروفایل</span></i></a>
+                            <a href="@Url.Action("LogOff", "Account")"><i class="glyphicon glyphicon-log-out"><span style="font-family:yekanweb !important;padding:10px 5px">خروج</span></i></a>
+                            <a href="~/Catalog/Favorite"><i class="glyphicon glyphicon-heart"><span style="font-family:yekanweb !important;padding:10px 5px">علاقه مندی ها</span></i></a>
+                        </p>
+                    }
+
+                    else
+                    {
+                        <p><a href="~/Register"><i class="glyphicon glyphicon-check"><span style="font-family:yekanweb !important;padding:10px 5px">ثبت نام</span></i></a>  <a href="~/Login"><i class="glyphicon glyphicon-log-in"><span style="font-family:yekanweb !important;padding:0px 5px 5px 0!important">ورود</span></i></a></p>
+                    }
+                    @using (Html.BeginForm("Search", "Catalog"))
+                    {
+                        <div class="form-group">
+                            <div class="col-md-8 col-xs-9">
+                                <input name="title" class="form-control" type="search" placeholder="محصول مورد نظرتان را وارد کنید" aria-label="Search">
+                            </div>
+                            <div class="col-md-4 col-xs-3">
+                                <button class="btn btn-outline-success" type="submit">جستجو</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-3 col-sm-12 col-xs-12 logo" style="padding-left:10px;padding-top:20px;float:left">
+                    <img src="~/images/logo.jpg" style="" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="header">
+
+        <div class="top-nav navbar navbar-default" style="background-color:#f7f5f3;">
+            <!--header-three-->
+            <div class="container">
+                <nav class="navbar" role="navigation">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                            <span class="sr-only">
+                                تعویض ناوبری
+                            </span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+                    <!--navbar-header-->
+                    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                        <div class="nav navbar-nav navbar-left" style="margin-top:10px;border:1px solid gray;padding:5px;border-radius:5px;">
+                            <ul style="list-style:none;color:orangered!important">
+                                <li><a id="basketq" href="~/Basket/Basket" style="color:gray!important;font-weight:bolder;font-size:16px;">سبد خرید <span class="glyphicon glyphicon-shopping-cart" aria-hidden="true"></span></a></li>
+                            </ul>
+                        </div>
+                        <ul class="nav navbar-nav top-nav-info">
+                            <li><a href="~/" class="active">صفحه اصلی</a></li>
+
+                            <!--ترجمه شده توسط مرجع تخصصی برنامه نویسان-->
+                            @{
+                                foreach (var item in db.GroupProducts.Where(a => a.ParentId == 0 && a.DeleteFlag == false))
+                                {
+
+                                    var anychild = db.GroupProducts.Any(a => a.ParentId == item.GroupProductId && a.DeleteFlag == false);
+
+                                    <li class="dropdown grid">
+                                        @if (!anychild)
+                                        {
+                                        <a href="/Catalog/Products/@item.GroupProductId" class="dropdown-toggle list1">
+                                            @if (!string.IsNullOrEmpty(item.Icon))
+                                            {
+                                                <img src="~/Image/GroupProduct/icon/@item.Icon" width="20px" />
+                                            }
+                                            @item.Title
+                                        </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/Catalog/Products/@item.GroupProductId" class="dropdown-toggle list1" data-toggle="dropdown">
+                                                @if (!string.IsNullOrEmpty(item.Icon))
+                                                {
+                                                    <img src="~/Image/GroupProduct/icon/@item.Icon" width="20px" />
+                                                }
+                                                @item.Title<b class="caret"></b>
+                                            </a>
+                                            <ul class="dropdown-menu multi-column multi-column2">
+                                                <div class="row">
+                                                    <div class="col-sm-9 menu-grids">
+
+                                                        <ul class="multi-column-dropdown">
+                                                            @foreach (var item2 in db.GroupProducts.Where(a => a.ParentId == item.GroupProductId && a.DeleteFlag == false))
+                                                            {
+                                                                <li>
+                                                                    <a class="list" href="/Catalog/Products/@item2.GroupProductId">
+                                                                        @*@if (item2.Icon == null)
+                                                                            {*@
+                                                                        <i style="margin-left:5px;color:orange" class=" glyphicon glyphicon-minus ">  </i>
+                                                                        @*}*@
+                                                                        @*else
+                                                                            {
+
+                                                                                <img src="~/Image/GroupProduct/icon/@item2.Icon" style="width:20px !important;float:right;margin-top:3px;margin-left:3px;" />
+                                                                            }*@
+                                                                        @item2.Title
+                                                                    </a>
+                                                                </li>
+
+                                                            }
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-sm-3 menu-grids new-add2">
+                                                        @if (!string.IsNullOrEmpty(item.Image))
+                                                        {
+                                                            <img height="200px" class="img-thumbnail" src="~/Image/GroupProduct/@item.Image" alt="@item.Title">
+
+                                                        }
+                                                        @*<img height="200px" class="img-thumbnail" src="~/Image/GroupProduct/@item.Image" alt="@item.Title">*@
+
+                                                    </div>
+                                                    <div class="clearfix"> </div>
+                                                </div>
+                                            </ul>
+                                        }
+                                    </li>
+                                }
+                            }
+
+                        </ul>
+
+
+                        <div class="clearfix"> </div>
+                        <!--//navbar-collapse-->
+                        <!--ترجمه شده توسط مرجع تخصصی برنامه نویسان-->
+                    </div>
+
+
+                    <!--//navbar-header-->
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        @RenderBody()
+        <hr />
+        <div class="footer">
+            <div class="container">
+                <div class="footer-info">
+                    <div class="col-md-4 footer-grids wow fadeInUp animated" data-wow-delay=".5s">
+                        <h4 class="footer-logo">
+                            <a href="#">
+                                <b>  PACK</b>SUN @*<span class="tag">
+            چاپ و تبلیغات
+        </span>*@
+                            </a>
+                        </h4>
+                        <ul>
+                            <li><a href="~/Cms/Contactus">ارتباط با ما</a></li>
+                            <li><a href="~/Cms/Aboutus">درباره ما</a></li>
+                            <li><a href="~/Cms/Regulation">قوانین و مقررات</a></li>
+                            <li><a href="~/Cms/Howtowork">پکسان چگونه کار میکند</a></li>
+                            <li><a href="~/Cms/Business">کسب وکار شما در پکسان </a></li>
+                        </ul>
+
+                    </div>
+                    <div class="col-md-4 footer-grids wow fadeInUp animated" data-wow-delay=".7s">
+                        <h3>موضوعات محبوب</h3>
+                        @Html.Action("inFooter", "Cms")
+                    </div>
+                    <div class="col-md-4 footer-grids wow fadeInUp animated" data-wow-delay=".9s">
+                        <h3>راه های ارتباطی</h3>
+                        @Html.Action("ContactFooter", "Cms")
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-11 text-center">
+                    <p>کلیه حقوق مادی و معنوی این سایت متعلق به مالک دامنه <a href="http://packsun.ir">packsun.ir</a> می باشد
+                </div>
+                <div class="col-md-1">
+                    <a href="http://www.novin-tech.ir" style="font-size:10px">طراحی سایت </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/slider.js"></script>
+</body>
+</html>
+
+
+<script>
+    jQuery(document).ready(function ($) {
+        if (@Session["basketcnt"] == null || @Session["basketcnt"] == "0") {
+            $("#basketq").html("سبد خرید " + "<span class=\"glyphicon glyphicon-shopping-cart\" aria-hidden=\"true\"></span>");
+            $("#basketq").css("color","darkgray");
+        }
+        else {
+        $("#basketq").html("سبد خرید (" + @Session["basketcnt"] + ")");
+            $("#basketq").css("color","orangered");
+        }
+
+        });
+
+</script>
+@RenderSection("script", false)

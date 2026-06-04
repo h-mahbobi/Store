@@ -1,0 +1,60 @@
+﻿@model store.ViewModels.VMLog
+
+
+@{
+    ViewBag.Title = "نتایج بازدید کاربران در صفحات";
+    Layout = null;
+}
+
+<script>
+    window.onload = function () {
+
+        var chart = new CanvasJS.Chart("chartContainer", {
+            animationEnabled: true,
+            theme: "light1", // "light1", "light2", "dark1", "dark2"
+            title: {
+                text: "آمار بازدید روزانه"
+            },
+            axisY: {
+                title: "تعداد بازدید"
+            },
+            data: [{
+                type: "column",
+                showInLegend: true,
+                legendMarkerColor: "grey",
+                legendText: "تاریخ",
+                dataPoints: [
+
+@{
+                        string tag = "";
+                        foreach (var item in Model.DateLogSummery)
+                        {
+                            tag += @"{ y: "+ item.Cnt + @"  , label: """ + Utilities.Utils.ToPersianDate(item.InsertDate) + @"""} ,";
+                        }
+
+                       @Html.Raw(tag)
+                    }
+                ]
+            }]
+        });
+        chart.render();
+
+    }
+</script>
+
+<div class="container">
+    <br />
+    <br />
+    
+    <h3 style="font-family:byekan;direction:rtl">
+        تعداد بازدیدکل : @Model.TotalLogSummery.Total
+    </h3>
+    <hr />
+
+    <div id="chartContainer" style="margin : 0 auto;"></div>
+
+
+
+</div>
+<script src="~/js/canvasjs.min.js"></script>
+

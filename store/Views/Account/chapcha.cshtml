@@ -1,0 +1,45 @@
+﻿<div style="background-color:#eeeeee;vertical-align:middle!important;padding:2px;width:100%">
+    @model CaptchaMvc.Models.DefaultBuildInfoModel
+    <img id="@Model.ImageElementId" src="@Model.ImageUrl" />
+    @Html.Hidden(Model.TokenElementId, Model.TokenValue)
+
+    @{
+        string id = Guid.NewGuid().ToString("N");
+        string functionName = string.Format("______{0}________()", Guid.NewGuid().ToString("N"));
+
+        <script type="text/javascript">
+
+        $(function () {
+            $('#@id').show();
+        });
+
+
+    function @functionName {
+            $('#@id').hide();
+        $.post("@Model.RefreshUrl", { @Model.TokenParameterName: $('#@Model.TokenElementId').val() },
+            function () {
+                $('#@id').show();
+            });
+        return false;
+    }
+        </script>
+
+        <a href="#@Model.InputElementId" id="@id" onclick="@functionName" style="display: none;"><img src="~/images/refresh.png" style="width:56px;margin-right:3px;" /></a>
+    }
+
+    @*@Model.InputText*@
+
+    @if (Model.IsRequired)
+    {
+        @Html.TextBox(Model.InputElementId, null, new Dictionary<string, object>
+                                                      {
+                                                          {"data-val", "true"},
+                                                          {"data-val-required", Model.RequiredMessage}
+                                                      })
+    }
+    else
+    {
+        @Html.TextBox(Model.InputElementId, null, new { @class = "form-control text-center", placeholder = "متن  تصویر را وارد نمایید", style = "margin-top:3px;" })
+    }
+    @*@Html.ValidationMessage(Model.InputElementId)*@
+</div>

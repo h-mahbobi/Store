@@ -1,0 +1,95 @@
+﻿@model GroupProduct
+
+@{
+    ViewBag.Title = "ویرایش محصول";
+}
+
+<br />
+<br />
+<br />
+<br />
+<h2>ویرایش محصول</h2>
+<br />
+<div class="row">
+    <div class="col-md-12 text-left">
+        <a href="~/Admin/GroupProducts/Index/@Model.ParentId" class="btn btn-warning">بازگشت به لیست</a>
+    </div>
+</div>
+<hr />
+
+
+@using (Html.BeginForm("Edit", "GroupProducts", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.GroupProductId)
+    @Html.HiddenFor(model => model.ParentId)
+    @Html.HiddenFor(model => model.Image)
+    @Html.HiddenFor(model => model.Icon)
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Image, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <input type="file" name="imgUp" />
+            <b style="color:red">اندازه تصویر باید 500 در 400 پیکسل باشد</b>
+            @Html.ValidationMessageFor(model => model.Image, "", new { @class = "text-danger" })
+            @if (Model.Image != null)
+            {
+                <img src="~/Image/GroupProduct/@Model.Image" class="thumbnail" style="max-width: 150px" />
+            }
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Icon, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <input type="file" name="iconUp" />
+            <b style="color:red">اندازه آیکون باید 20 در 20 پیکسل باشد</b>
+            @Html.ValidationMessageFor(model => model.Icon, "", new { @class = "text-danger" })
+            @if (Model.Icon != null)
+            {
+                <img src="~/Image/GroupProduct/icon/@Model.Icon" class="thumbnail" style="max-width: 50px" />
+            }
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Desc, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Desc, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Desc, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.InFooter, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-1">
+            @Html.EditorFor(model => model.InFooter, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.InFooter, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.GroupImageIndex, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-1">
+            @Html.CheckBoxFor(model => model.GroupImageIndex, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.GroupImageIndex, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" name="btn" value="ویرایش" class="btn btn-warning" />
+            <input type="submit" name="btn" value="حذف ایکن" class="btn btn-primary" />
+            <input type="submit" name="btn" value="حذف تصویر" class="btn btn-primary" />
+        </div>
+    </div>
+</div>
+}
+

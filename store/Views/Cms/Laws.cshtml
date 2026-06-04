@@ -1,0 +1,9 @@
+﻿@model Law
+
+@if (Model != null)
+{
+    <p>
+        @Html.Raw(Server.HtmlDecode(Model.Des))
+    </p>
+}
+

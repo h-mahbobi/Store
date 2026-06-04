@@ -1,0 +1,53 @@
+﻿@model IEnumerable<slider>
+
+@{
+    ViewBag.Title = "اسلاید";
+    <meta name="description" content="zaker" />
+}
+
+<br />
+<br />
+<br />
+<br />
+<h3>مدیریت اسلایدر</h3>
+<hr class="style-two" />
+<p>
+    <a class="btn btn-success btn-sm" href="/Admin/Sliders/Create">ایجاد اسلایدر</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Caption)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                <img src="/Image/Slide/@item.Image" class="thumbnail" style="max-width: 120px" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Caption)
+            </td>
+            <td>
+                <a class="btn btn-sm btn-warning" href="/Admin/Sliders/Edit/@item.SliderId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                <a class="btn btn-sm btn-danger" href="/Admin/Sliders/Delete/@item.SliderId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>
+
+<div class="alert alert-danger">
+    اندازه تصویر باید 900 * 1800 باشد
+</div>

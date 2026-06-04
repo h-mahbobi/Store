@@ -1,0 +1,45 @@
+﻿@model IEnumerable<GroupProduct>
+
+
+<div class="col-md-12 text-center"><h3>پکسان براساس دسته ها</h3></div>
+<br /><br />
+<div class="col-md-12">
+    <div class="carousel slide" data-ride="carousel" data-type="multi" data-interval="3000" id="myCarousel">
+        <div class="carousel-inner">
+            @{
+                var active = true;
+            }
+            @foreach (var item in Model)
+            {
+                if (active == true)
+                {
+                    active = false;
+                    <div  class="item active">
+                        <div class="col-md-3 col-sm-6 col-xs-12" style="text-align:center !important">
+                            <a style="margin-top:5px !important;margin-bottom:5px !important;box-shadow:0 0 10px gray;display:block" href="/Catalog/Products/@item.GroupProductId">
+                                <div style="background-color:#f3ecec;border-radius:5px 5px 0 0" class="text-center">@item.Title</div>
+                                <img style="height:150px !important" src="~/Image/GroupProduct/@item.Image">
+
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="item">
+                        <div class="col-md-3 col-sm-6 col-xs-12" style="text-align:center !important">
+                            <a style="margin-top:5px !important;margin-bottom:5px !important;box-shadow:0 0 10px gray;display:block" href="/Catalog/Products/@item.GroupProductId">
+                                <div style="background-color:#f3ecec;border-radius:5px 5px 0 0" class="text-center">@item.Title</div>
+                                <img style="height:150px !important" src="~/Image/GroupProduct/@item.Image">
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+
+
+        </div>
+        <a class="left carousel-control" href="#myCarousel" data-slide="prev"><i class="glyphicon glyphicon-chevron-left"></i></a>
+        <a class="right carousel-control" href="#myCarousel" data-slide="next"><i class="glyphicon glyphicon-chevron-right"></i></a>
+    </div>
+</div>

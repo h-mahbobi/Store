@@ -1,0 +1,117 @@
+﻿@model IEnumerable<Files>
+
+@{
+    ViewBag.Title = "مدیریت تصاویر";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<br />
+<br />
+<br /><br />
+<h3>مدیریت تصاویر</h3>
+<hr class="style-two" />
+<p>
+    <a class="btn btn-success btn-sm" href="~/Admin/Files/Create/@ViewBag.id">ایجاد تصاویر</a>
+    <a href="~/Admin/Products/Index/@ViewBag.groupid" class="btn btn-warning">بازگشت به لیست</a>
+</p>
+@if (Request.QueryString["Create"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ثبت با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["Edit"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.success("ویرایش با موفقیت انجام شد");
+        </script>
+    }
+
+}
+else if (Request.QueryString["error"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در ارسال اطلاعات");
+        </script>
+    }
+
+}
+else if (Request.QueryString["empty"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("تصویر محصول باید انتخاب شود");
+        </script>
+    }
+
+}
+
+else if (Request.QueryString["format"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("خطلا در فرمت تصویر");
+        </script>
+    }
+
+}
+else if (Request.QueryString["delete"] != null)
+{
+    @section alert
+    {
+        <script src="~/Content/lib/alertify.min.js"></script>
+        <script>
+            alertify.error("حذف با موفقیت انجام شد");
+        </script>
+    }
+
+}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.products.Title)
+            </th>
+
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                <img src="/Image/Files/@item.Image" class="thumbnail" style="max-width: 120px" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.products.Title)
+            </td>
+
+            <td>
+                <a class="btn btn-sm btn-warning" href="~/Admin/Files/Edit/@item.FileId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                <a class="btn btn-sm btn-danger" href="~/Admin/Files/Delete/@item.FileId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>

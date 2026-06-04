@@ -1,0 +1,25 @@
+﻿@model store.Models.regulation
+@{
+    ViewBag.Title = "قوانین و مقررات";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .myck img
+    {
+        border:2px solid #f6f6f6;
+    }
+</style>
+
+<div class="container" style="margin-bottom:100px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 style="margin-top:100px" class="text-center">@Model.Title</h3>
+            <br />
+            <div class="myck">
+                @Html.Raw(Server.HtmlDecode(Model.Text))
+            </div>
+        </div>
+    </div>
+</div>
+

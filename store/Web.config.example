@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <connectionStrings>
+    <!-- Copy to Web.config and set your local SQL Server credentials -->
+    <add name="Ctx"
+         connectionString="Data Source=.; Initial Catalog=StoreMain33; User ID=YOUR_USER; Password=YOUR_PASSWORD; MultipleActiveResultSets=true"
+         providerName="System.Data.SqlClient" />
+  </connectionStrings>
+  <appSettings>
+    <add key="MyDomain" value="http://localhost:7881" />
+    <add key="SmtpHost" value="webmail.packsun.ir" />
+    <add key="SmtpPassword" value="YOUR_SMTP_PASSWORD" />
+    <add key="SmtpFromAddress" value="noreply@packsun.ir" />
+    <add key="SmtpReplyAddress" value="replay@packsun.ir" />
+    <add key="ZarinPalMerchantCode" value="YOUR-ZARINPAL-MERCHANT-CODE" />
+    <add key="ZarinPalCallbackBaseUrl" value="http://localhost:7881" />
+    <add key="ZarinPalSandboxPayUrl" value="https://sandbox.zarinpal.com/pg/StartPay/" />
+    <add key="reCaptchaPublicKey" value="YOUR_RECAPTCHA_PUBLIC_KEY" />
+    <add key="reCaptchaPrivateKey" value="YOUR_RECAPTCHA_PRIVATE_KEY" />
+  </appSettings>
+</configuration>

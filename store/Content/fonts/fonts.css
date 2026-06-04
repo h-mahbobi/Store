@@ -1,0 +1,31 @@
+﻿@font-face {
+    font-family: 'num';
+    src: url('yekannumbers.eot') format('eot'),
+        url('yekannumbers.ttf') format('truetype'),
+        url('yekannumbers.woff') format('woffs');
+}
+
+
+@font-face {
+    font-family: 'glyphicon';
+    src: url('glyphicons-halflings-regular.eot') format('eot'), url('glyphicons-halflings-regular.woff') format('woff'), url('glyphicons-halflings-regular.ttf') format('truetype'), url('glyphicons-halflings-regular.svg') format('svg');
+}
+
+@font-face {
+    font-family: 'fontawesome';
+    src: url('fontawesome-webfont.eot') format('eot'), url('fontawesome-webfont.ttf') format('truetype'), url('fontawesome-webfont.woff') format('woffs');
+}
+
+@font-face {
+    font-family: 'yekanweb';
+    src: url('yekannumbers.eot') format('eot');
+    src:url("yekanweb.eot");
+    src: url("yekanweb.eot?#iefix") format("embedded-opentype"),
+        url("yekanweb.woff") format("woff"),
+        url("yekanweb.ttf") format("truetype"),
+        url("yekanweb.svg#web_Yekan") format("svg");
+    font-style: normal;
+    font-weight: normal;
+    text-rendering: optimizeLegibility;
+}
+

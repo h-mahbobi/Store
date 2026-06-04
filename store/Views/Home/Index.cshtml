@@ -1,0 +1,453 @@
+﻿@model store.ViewModels.Index
+@{
+
+    ViewBag.Title = "فروشگاه اینترنتی پکسان | PackSun";
+    Layout = "~/Views/Shared/_LayoutIndex.cshtml";
+}
+<meta name="description" content="فروشگاه پک سان ارائه دهنده وسایل بسته بندی و انواع کارتن و جعبه برای بسته بندی" />
+@Html.Action("slider", "Cms")
+
+<div class="container" style="margin-top:20px">
+
+    <div class="row" style="margin-top:20px;margin-bottom:40px;">
+        <div class="text-center col-lg-3 col-sm-3 col-xs-3">
+            <img style="margin-left:5px;" src="~/images/icon-4.svg" />
+            <div style="">
+                <b>ضمانت سلامت و تطبیق کالا</b>
+                <p style="color:gray;font-size:12px;">پکسان، سلامت کالای ارسالی و انطباق مشخصات آن باکالای سفارش داده شده را تضمین می نماید</p>
+            </div>
+        </div>
+        <div class="text-center col-lg-3 col-sm-3 col-xs-3">
+            <img src="~/images/icon-1.svg" />
+            <div style="">
+                <b>ضمانت مرغوبیت و قیمت مناسب</b>
+                <p style="color:gray;font-size:12px;">پکسان، مرغوبیت و قیمت مناسب کالاهای ارسالی را تصمین می نماید</p>
+            </div>
+        </div>
+        <div class="text-center col-lg-3 col-sm-3 col-xs-3">
+            <img src="~/images/pay.png" />
+            <div>
+                <b>امکان پرداخت درمحل</b>
+                <p style="color:gray;font-size:12px;">قابلیت پرداخت نقدی در محل</p>
+            </div>
+        </div>
+        <div class="text-center col-lg-3 col-sm-3 col-xs-3">
+            <img src="~/images/icon-5.svg" />
+            <div style="">
+                <b>انتخاب روش ارسال</b>
+                <p style="color:gray;font-size:12px;">پکسان، کالارا با روش انتخابی مشتری ارسال می نماید</p>
+            </div>
+        </div>
+
+    </div>
+    @if (Model.Incredible != null && Model.Incredible.Any(a => a.DeleteFlag == false))
+    {
+        <div class="panel">
+            <div class="panel-heading">
+                <h3 class="panel-title text-center"> فروش ویژه</h3>
+                <hr class="style-two" />
+            </div>
+            <div class="panel-body">
+                <div class="row" id="temp">
+                    @{
+                        store.Ctx db = new Ctx();
+                        bool tempGold = true;
+                        int soldcount;
+                    }
+                    @foreach (var item in Model.Incredible.Where(a => a.DeleteFlag == false))
+                    {
+                        //پیشنهاد پک سان
+                        if (ViewBag.gold != null && tempGold == true)
+                        {
+                            tempGold = false;
+                            if (db.FactorDetails.Any(a => a.ProductId == item.ProductId))
+                            {
+                                var sumProductsold = db.FactorDetails.Where(a => a.ProductId == item.ProductId).Sum(b => b.Count);
+                                soldcount = sumProductsold;
+                            }
+                            else
+                            {
+                                soldcount = 0;
+                            }
+                            bool temp = false;
+                            <div class="col-md-6 col-lg-6 " style="margin-bottom:20px;">
+                                <a class="pro" href="~/Catalog/ProductDetail/@ViewBag.gold.ProductId">
+                                    <div class="panel panel-primary" style="min-height:590px !important">
+
+                                        @if (ViewBag.gold.Amount == 0)
+                                        {
+                                            temp = true;
+                                            <div class="soldout">
+                                                <img src="~/images/soldout.png" width="100%" />
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="soldoutgold">
+                                                <img src="~/images/gold.png" width="100%" />
+                                            </div>
+                                        }
+
+
+                                        <div class="panel-body" style="text-align:center !important;">
+                                            <img width="100%" height="100%" src="~/Image/Product/@ViewBag.gold.Image" />
+
+                                        </div>
+                                        <div class="panel-footer" style=" overflow:hidden;min-height:150px; text-align:justify !important;">
+                                          
+                                                <div style="text-align:center !important;font-size:40px">
+                                                    @ViewBag.gold.Title
+                                                </div>
+                                                <div style="font-size:20px;">
+                                                    @if (ViewBag.gold.Discount != "0" && temp == false)
+                                                    {
+                                                        <strike style="color:gray;">   @ViewBag.gold.Price تومان</strike>
+                                                        <br />
+                                                        @ViewBag.gold.PriceAfterDiscount
+                                                        <text>تومان</text>
+                                                       
+                                                    }
+                                                    else
+                                                    {
+                                                        @ViewBag.gold.Price <text>تومان</text>
+                                         
+                                                    }
+
+                                                </div>
+
+                                             
+                                                    <div class="soldcount2">1 تعداد فروخته شده :@soldcount</div>
+                                                    @*@ViewBag.gold.Desc*@
+
+                                               
+                                       
+
+
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                        }
+
+                        //زمانی که پیشنهاد پک سان نداریم
+                        else if (ViewBag.gold == null)
+                        {
+                            if (db.FactorDetails.Any(a => a.ProductId == item.ProductId))
+                            {
+                                var sumProductsold = db.FactorDetails.Where(a => a.ProductId == item.ProductId).Sum(b => b.Count);
+                                soldcount = sumProductsold;
+                            }
+                            else
+                            {
+                                soldcount = 0;
+                            }
+
+                            bool temp = false;
+                            <div class="col-md-4 col-lg-3" style="margin-bottom:30px">
+                                <a class="pro" href="~/Catalog/ProductDetail/@item.ProductId">
+                                    <div class="panel panel-primary">
+
+                                        @if (item.Amount == 0)
+                                        {
+                                            temp = true;
+                                            <div class="soldout">
+                                                <img src="~/images/soldout.png" width="100%" />
+                                            </div>
+                                        }
+
+
+
+                                        <div class="panel-body" style="text-align:center !important;">
+                                            <img width="100%" height="150px" src="~/Image/Product/@item.Image" />
+                                            <div class="soldcount">2 تعداد فروخته شده :@soldcount</div>
+
+                                        </div>
+
+                                        <div class="panel-footer" style="height:90px !important;">
+
+                                            <div class="text-center">
+                                                @item.Title
+                                            </div>
+
+                                            @if (item.Discount != "0" && temp == false)
+                                            {
+                                                <strike style="color:gray">   @item.Price تومان</strike>
+                                                <br />
+                                                @item.PriceAfterDiscount
+                                                <text>تومان</text>
+                                            }
+                                            else
+                                            {
+                                                @item.Price <text>تومان</text>
+
+                                            }
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+
+                        //هم پیشنهاد ویژه هم پیشنهاد پک سان و جلوگیری از تکرار پیشنهاد پک سان در پیشنهاد ویژه
+                        if (ViewBag.gold != null)
+                        {
+                            if (item.DeleteFlag == false && item.Title != ViewBag.gold.Title)
+                            {
+                                if (db.FactorDetails.Any(a => a.ProductId == item.ProductId))
+                                {
+                                    var sumProductsold = db.FactorDetails.Where(a => a.ProductId == item.ProductId).Sum(b => b.Count);
+                                    soldcount = sumProductsold;
+                                }
+                                else
+                                {
+                                    soldcount = 0;
+                                }
+
+                                bool temp = false;
+                                <div class="col-md-4 col-lg-3" style="margin-bottom:30px">
+                                    <a class="pro" href="~/Catalog/ProductDetail/@item.ProductId">
+                                        <div class="panel panel-primary">
+
+                                            @if (item.Amount == 0)
+                                            {
+                                                temp = true;
+                                                <div class="soldout">
+                                                    <img src="~/images/soldout.png" width="100%" />
+                                                </div>
+                                            }
+
+
+
+                                            <div class="panel-body" style="text-align:center !important;">
+                                                <img height="150px" src="~/Image/Product/@item.Image" />
+                                                <div class="soldcount"> 3تعداد فروخته شده :@soldcount</div>
+
+                                            </div>
+
+                                            <div class="panel-footer" style="height:90px !important;">
+                                               
+                                                <div class="text-center">
+                                                    @item.Title
+                                                </div>
+                                                  
+                                                        @if (item.Discount != "0" && temp == false)
+                                                        {
+                                                            <strike style="color:gray">   @item.Price تومان</strike>
+                                                            <br />
+                                                            @item.PriceAfterDiscount
+                                                            <text>تومان</text>
+                                                        }
+                                                        else
+                                                        {
+                                                            @item.Price <text>تومان</text>
+                                              
+                                                        }
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+
+                            }
+                        }
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    }
+    <br />
+
+
+
+    @if (Model.NewProducts != null && Model.NewProducts.Any(a => a.DeleteFlag == false))
+    {
+        <div class="panel">
+            <div class="panel-heading">
+                <h3 class="panel-title" style="text-align:center;"> محصولات جدید هفته  </h3>
+                <hr class="style-two" />
+            </div>
+            <div class="panel-body">
+                <div class="row" id="temp">
+                    @{
+                        store.Ctx db = new Ctx();
+                        bool tempGold = true;
+                        int soldcount;
+                    }
+
+
+                    @foreach (var item in Model.NewProducts.Where(a => a.DeleteFlag == false))
+                    {
+
+                        tempGold = false;
+                        if (db.FactorDetails.Any(a => a.ProductId == item.ProductId))
+                        {
+                            var sumProductsold = db.FactorDetails.Where(a => a.ProductId == item.ProductId).Sum(b => b.Count);
+                            soldcount = sumProductsold;
+                        }
+                        else
+                        {
+                            soldcount = 0;
+                        }
+
+                        bool temp2 = false;
+                        <div class="col-md-4 col-lg-3">
+                            <a class="pro" href="~/Catalog/ProductDetail/@item.ProductId">
+                                <div class="panel panel-primary">
+                                    @if (item.Amount == 0)
+                                    {
+                                        temp2 = true;
+                                        <div class="soldout">
+                                            <img src="~/images/soldout.png" width="100%" />
+                                        </div>
+                                    }
+
+                                    <div class="panel-body" style="text-align:center !important;">
+                                        <img height="150px" src="~/Image/Product/@item.Image" />
+                                        <div class="soldcount"> تعداد فروخته شده :@soldcount</div>
+                                    </div>
+
+
+                                    <div class="panel-footer" style="height:90px !important;">
+
+                                        <div class="text-center">
+                                            @item.Title
+                                        </div>
+
+                                        @if (item.Discount != "0" && temp2 == false)
+                                        {
+                                            <strike style="color:gray">   @item.Price تومان</strike>
+                                            <br />
+                                            @item.PriceAfterDiscount
+                                            <text>تومان</text>
+                                        }
+                                        else
+                                        {
+                                            @item.Price <text>تومان</text>
+
+                                        }
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+
+   
+
+    @Html.Action("Popular", "Catalog")
+
+
+
+
+    <div class="container">
+        <div class="row">
+            @Html.Action("GroupImageIndex", "Catalog")
+        </div>
+    </div>
+
+    <hr class="style-two" />
+
+    <div class="row">
+        <div href="#" class="col-lg-3 col-md-6 col-sm-6 text-center" style="padding:10px;text-align:center!important;margin:0 auto!important;">
+
+            <a href="https://instagram.com/packsun.ir">  <img class="img-responsive" src="~/images/insta.png" /></a>
+
+        </div>
+        <div href="#" class="col-lg-3 col-md-6 col-sm-6 text-center" style="padding:10px;">
+
+            <a href="https://t.me/packsun"> <img class="img-responsive" src="~/images/tele.png" /></a>
+
+
+        </div>
+        <div href="" class="col-lg-3 col-md-6 col-sm-6 text-center" style="padding:10px;background:url('~/images/calendar.jpg')">
+
+            <a href="https://aparat.com/packsun"><img class="img-responsive" src="~/images/aparat-logo.png" /></a>
+
+        </div>
+        <div href="#" class="col-lg-3 col-md-6 col-sm-6 text-center" style="padding:10px;background:url('~/images/calendar.jpg')">
+
+            <a href="~/Cms/Business"><img class="img-responsive" src="~/images/partner.jpg" /></a>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+    <br />
+    <div class="row text-center footer">
+        <div class="col-md-12 footer-grids wow fadeInUp animated" data-wow-delay=".9s">
+            @Html.Action("NewsLetterIndex", "Cms")
+        </div>
+    </div>
+</div>
+
+
+
+
+@if (Session["newsletter"] == "1")
+{
+    <!-- Modal -->
+    <div class="modal fade wow fadeIn animated" style="margin-top:100px;" data-wow-delay="2s" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header" style="padding-bottom:20px !important">
+
+                    <button type="button" style="float:right;" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body" id="myModalBody">
+                    <div class="well-sm text-center">برای با خبر شدن از جدیدترین و جذاب‌ترین پیشنهادهای پکسان، ایمیل خود را وارد کنید </div>
+                    <hr class="style-two" />
+                    @Html.Action("NewsLetter", "Cms")
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!--End Modal -->
+}
+@section script{
+    <script src="~/js/notif.js"></script>
+    @*<script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>*@
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    @*<script src="~/Content/lib/alertify.min.js"></script>*@
+    <script>
+        setTimeout($('#myModal').modal(), 5000);
+
+        function setSuccess(data) {
+            if (data == "موفق") {
+                alertify.success("ثبت با موفقیت انجام شد");
+                alertify.set('notifier', 'delay', 15);
+                alertify.set('notifier', 'position', 'top-center');
+            }
+            else if (data = "تکراری") {
+                alertify.set('notifier', 'delay', 15);
+                alertify.set('notifier', 'position', 'top-center');
+                alertify.error("این ایمیل قبلا ثبت شده است");
+            }
+            else if (data = "ناموفق") {
+                alertify.set('notifier', 'delay', 15);
+                alertify.set('notifier', 'position', 'top-center');
+                alertify.error("خطا در ارسال اطلاعات");
+            }
+        }
+
+
+
+    </script>
+}

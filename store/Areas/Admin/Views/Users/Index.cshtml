@@ -1,0 +1,92 @@
+﻿@model IEnumerable<Users>
+
+@{
+    ViewBag.Title = "کاربران";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    Ctx db = new Ctx();
+}
+
+<br />
+<br />
+<br /><br />
+<h3>کاربران</h3>
+
+<hr class="style-two" />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                نام
+            </th>
+            <th>
+                نام خانوادگی
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegisterDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @{
+
+                    var fname = db.UserProfiles.Where(a => a.UserId == item.UserId).Select(b => b.Fname).FirstOrDefault();
+                    <span>@fname</span>
+                }
+            </td>
+            <td>
+                @{
+
+                    var lname = db.UserProfiles.Where(a => a.UserId == item.UserId).Select(b => b.Lname).FirstOrDefault();
+                    <span>@lname</span>
+                }
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+            <td>
+                @item.RegisterDate.ToString("yyyy/MM/dd")
+            </td>
+            <td class="text-left">
+                <a class="btn btn-sm btn-warning" href="~/Admin/Users/Edit/@item.UserId">
+                    <i class="glyphicon glyphicon-edit"></i>
+                </a>
+                <a class="btn btn-sm btn-danger" href="~/Admin/Users/Delete/@item.UserId">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+                <a class="btn btn-sm btn-info" href="~/Admin/UserProfiles/Edit/@item.UserId">
+                    پروفایل
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>
+@using (Html.BeginForm())
+{
+<ul class="pagination">
+    @for (int i = 1; i <= ViewBag.pageCount; i++)
+    {
+        <li>
+            <button type="submit" name="pageid" class="@(i == ViewBag.pageid ? "btn btn-info" : "btn")" value="@i">@i</button>
+        </li>
+    }
+</ul>
+}

@@ -1,0 +1,85 @@
+﻿@model store.ViewModels.LoginViewModel
+@using CaptchaMvc.HtmlHelpers
+@using CaptchaMvc
+@{
+    ViewBag.Title = "ورود به سایت";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<script src="~/Content/accountstyle/jslogin.js"></script>
+<link href="~/Content/accountstyle/stylelogin.css" rel="stylesheet" />
+
+<br />
+<br />
+<div class="container">
+    <div class="card card-container">
+        <img id="profile-img" class="profile-img-card" src="~/Content/accountstyle/login.png" />
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="ReturnUrl" value="@ViewBag.ReturnUrl" />
+
+            <h3 style="text-align:center"> ورود کاربران </h3>
+
+
+            <hr />
+            if (User.Identity.IsAuthenticated && ViewBag.ReturnUrl != null)
+            {
+                <div class="alert alert-danger">
+                    <p>شما مجوز ورود به بخش درخواست شده را ندارید</p>
+                </div>
+            }
+            if (Request.QueryString["recovery"] != null)
+            {
+                <div class="alert alert-success">
+                    <p>کلمه عبور شما با موفقیت تغییر کرد</p>
+                </div>
+
+            }
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @*<input type="email" id="inputEmail" name="Email" class="form-control" placeholder="ایمیل" required autofocus>*@
+            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control custome text-center", placeholder = "ایمیل" } })
+            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            <br />
+            @*<input type="password" id="inputPassword" name="Password" class="form-control" placeholder="رمز عبور" required>*@
+
+            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control custome text-center", placeholder = "رمز عبور" } })
+            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+
+            @*<div id="remember" class="checkbox">
+                <label>
+                    <input type="checkbox" name="RememberMe" value="remember-me"> من را بخاطر بسپار
+                    @Html.EditorFor(model => model.RememberMe)
+                </label>
+                @Html.ValidationMessageFor(model => model.RememberMe, "", new { @class = "text-danger" })
+            </div>*@
+            <hr class="style-two" />
+
+            @Html.Captcha(5, "chapcha")
+            <p class="Error" style="color:red">
+                @ViewBag.ErrMessage
+            </p>
+            <br />
+            <input type="submit" value="ورود" class="btn btn-lg btn-primary btn-block btn-signin" />
+            <hr class="style-two"/>
+            <a href="/ForgotPassword" style="margin-left:10px">
+                فراموشی کلمه عبور
+            </a>
+
+            <a href="/Register" class="">
+                ثبت نام
+            </a>
+
+
+        }
+
+    </div><!-- /card-container -->
+</div><!-- /container -->
+<br />
+<br />
+
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/bootstrap.min.js"></script>
